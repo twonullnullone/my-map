@@ -2,7 +2,7 @@
 #speedometer {
     position: fixed;
     top: 20px;
-    right: 20px;
+    right: 60px;
 
     width: 105px;
     height: 105px;
@@ -32,13 +32,14 @@
 
     border-radius: 100%;
 
-    background: rgba(20, 25, 32, 0.95);
+  
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     box-shadow: inset 0 0 12px rgba(0,0,0,0.3);
+    backdrop-filter: blur(2px);
 }
 
 .speed-info {
@@ -51,12 +52,12 @@
 #speedValue {
     font-size: 29px;
     font-weight: 600;
-    color: white;
+    color: black;
     font-variant-numeric: tabular-nums;
 }
 
 .speed-info small {
     font-size: 9px;
     letter-spacing: 1.5px;
-    color: #36A2FF;
+    color: #FF0000;
 }
