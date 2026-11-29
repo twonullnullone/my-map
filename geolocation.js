@@ -741,7 +741,45 @@ function scheduleRadarInit() {
 
     requestAnimationFrame(checkStyle);
 }
+/* speed */
+window.gpsWatchId = navigator.geolocation.watchPosition(
+(position) => {
+const speed = position.coords.speed;
+       console.clear();
 
+    console.log("=== GPS ДИАГНОСТИКА ===");
+
+    console.log("Широта:", position.coords.latitude);
+    console.log("Долгота:", position.coords.longitude);
+
+    console.log(
+        "Точность GPS:",
+        position.coords.accuracy,
+        "м"
+    );
+
+    console.log(
+        "Скорость:",
+        speed !== null
+            ? (speed * 3.6).toFixed(2) + " км/ч"
+            : "Нет данных"
+    );
+
+    console.log(
+        "Время:",
+        new Date(position.timestamp).toLocaleTimeString()
+    );
+},
+(error) => {
+    console.error("GPS ERROR:", error.code, error.message);
+},
+{
+    enableHighAccuracy: true,
+    maximumAge: 0,
+    timeout: 10000
+}
+   );
+/* speed */
 
 // Смена или загрузка стиля
 map.on("style.load", () => {
@@ -753,6 +791,7 @@ map.on("style.load", () => {
     scheduleRadarInit();
 
 });
+
 
 
 // Первоначальная загрузка карты
