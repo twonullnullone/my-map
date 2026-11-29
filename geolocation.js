@@ -745,6 +745,9 @@ function scheduleRadarInit() {
 window.gpsWatchId = navigator.geolocation.watchPosition(
 (position) => {
 const speed = position.coords.speed;
+
+
+updateSpeedometer(speed);
        console.clear();
 
     console.log("=== GPS ДИАГНОСТИКА ===");
@@ -779,6 +782,36 @@ const speed = position.coords.speed;
     timeout: 10000
 }
    );
+
+
+const speedElement = document.getElementById("speedValue");
+const speedometer = document.getElementById("speedometer");
+
+function updateSpeedometer(speed) {
+
+    const kmh = speed !== null && Number.isFinite(speed)
+        ? Math.max(0, speed * 3.6)
+        : 0;
+
+    const displaySpeed = Math.round(kmh);
+
+    speedElement.textContent = displaySpeed;
+
+    const maxSpeed = 180;
+    const progress = Math.min(kmh / maxSpeed, 1);
+
+    const angle = progress * 270;
+
+    speedometer.style.background = `
+        conic-gradient(
+            from 225deg,
+            #36A2FF 0deg,
+            #36A2FF ${angle}deg,
+            rgba(255,255,255,0.10) ${angle}deg 270deg,
+            transparent 270deg
+        )
+    `;
+}
 /* speed */
 
 // Смена или загрузка стиля
