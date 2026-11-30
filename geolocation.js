@@ -807,8 +807,8 @@ function updateSpeedometer(speed) {
     speedometer.style.background = `
         conic-gradient(
             from 225deg,
-            #36A2FF 0deg,
-            #36A2FF ${angle}deg,
+            #FF0000 0deg,
+            #000000 ${angle}deg,
             rgba(255,255,255,0.10) ${angle}deg 270deg,
             transparent 270deg
         )
