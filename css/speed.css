@@ -2,7 +2,7 @@
 #speedometer {
     position: fixed;
     top: 70px;
-    right: 40px;
+    left: 30px;
 
     width: 105px;
     height: 105px;
