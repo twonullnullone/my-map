@@ -27,9 +27,9 @@
 }
 
 #controlPanel.active {
-     transform: translate(-50%, 0%);
+     /*transform: translate(-50%, 0%);*/
    bottom: 130px;
-    pointer-events: auto;
+    /*pointer-events: auto;*/
 }
 
 .panel-content {
