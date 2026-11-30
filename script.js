@@ -516,20 +516,20 @@ const THEME_STORAGE_KEY = "sergekMapTheme";
 
 const themePaths = {
     default: "mapstyle/map26.json",
-    black3: "mapstyle/map26.json",
-    blue: "mapstyle/mapjsabdiu.json",
-    green: "mapstyle/ususy.json",
-    white: "mapstyle/heudhsu.json",
-    dark: "mapstyle/heuehd.json",
-    light: "mapstyle/hehehd.json",
-    gray: "mapstyle/hehdhd.json",
-    night: "mapstyle/hdhdhd.json",
-    pastel: "mapstyle/heudhdj.json",
-    retro: "mapstyle/hdhdhd.json",
-    terrain: "mapstyle/hdhd.json",
-    satellite: "mapstyle/duhdud.json",
-    minimal: "mapstyle/duudud.json",
-    contrast: "mapstyle/usudud.json"
+    orange: "",
+    blue: "",
+    green: "",
+    white: "",
+    dark: "",
+    light: "",
+    gray: "",
+    night: "",
+    pastel: "",
+    retro: "",
+    terrain: "",
+    satellite: "",
+    minimal: "",
+    contrast: ""
 };
 
 // Получение сохранённой темы
