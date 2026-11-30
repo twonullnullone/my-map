@@ -1,13 +1,4 @@
 
-/* =========================================
-   SERGEK — GPS RADAR + COMPASS
-   MapLibre / Mapbox GL
-========================================= */
-
-// =========================================
-// НАСТРОЙКИ
-// =========================================
-
 const SMOOTH = 0.08;
 const MIN_MOVE = 2;
 
@@ -36,10 +27,8 @@ const followBtn = document.getElementById("setLocationBtn");
 const refreshBtn = document.getElementById("refreshLocationBtn");
 
 
-// =========================================
-// ПРОВЕРКА КООРДИНАТ
-// =========================================
 
+// ПРОВЕРКА КООРДИНАТ
 function validCoords(coords) {
     return (
         Array.isArray(coords) &&
@@ -50,12 +39,9 @@ function validCoords(coords) {
         Math.abs(coords[1]) <= 90
     );
 }
+// ПРОВЕРКА КООРДИНАТ//
 
-
-// =========================================
 // РАССТОЯНИЕ
-// =========================================
-
 function distanceMeters(a, b) {
 
     if (!validCoords(a) || !validCoords(b)) {
@@ -75,12 +61,10 @@ function distanceMeters(a, b) {
 
     return Math.sqrt(x * x + y * y) * R;
 }
+// РАССТОЯНИЕ//
 
 
-// =========================================
 // ПОСТРОЕНИЕ КРУГА
-// =========================================
-
 function buildCircle(center, radius, steps = 64) {
 
     if (!validCoords(center)) return null;
@@ -116,12 +100,10 @@ function buildCircle(center, radius, steps = 64) {
         coordinates: [coords]
     };
 }
+// ПОСТРОЕНИЕ КРУГА//
 
 
-// =========================================
 // ПОСТРОЕНИЕ СЕКТОРА
-// =========================================
-
 function buildConePolygon(center, bearing, fov, radius) {
 
     if (!validCoords(center)) return null;
@@ -167,12 +149,10 @@ function buildConePolygon(center, bearing, fov, radius) {
         coordinates: [coords]
     };
 }
+// ПОСТРОЕНИЕ СЕКТОРА//
 
 
-// =========================================
 // ПУСТОЙ GEOJSON
-// =========================================
-
 function emptyRadarData() {
 
     return {
@@ -180,13 +160,10 @@ function emptyRadarData() {
         features: []
     };
 }
+// ПУСТОЙ GEOJSON//
 
 
-// =========================================
 // ИНИЦИАЛИЗАЦИЯ РАДАРА
-// Вызывается после каждой загрузки стиля
-// =========================================
-
 function initRadarLayer() {
 
     if (!map || !map.isStyleLoaded()) {
@@ -196,10 +173,8 @@ function initRadarLayer() {
 
     console.log("RADAR: проверка слоёв");
 
-    // -------------------------------------
-    // SOURCE
-    // -------------------------------------
 
+    // SOURCE
     if (!map.getSource(RADAR_SOURCE)) {
 
         map.addSource(RADAR_SOURCE, {
@@ -210,10 +185,8 @@ function initRadarLayer() {
         console.log("RADAR: SOURCE CREATED");
     }
 
-    // -------------------------------------
-    // CIRCLE
-    // -------------------------------------
 
+    // CIRCLE
     if (!map.getLayer(RADAR_CIRCLE)) {
 
         map.addLayer({
@@ -236,10 +209,8 @@ function initRadarLayer() {
 
         console.log("RADAR: CIRCLE CREATED");
     }
-
-    // -------------------------------------
     // SECTOR
-    // -------------------------------------
+
 
     if (!map.getLayer(RADAR_SECTOR)) {
 
@@ -267,7 +238,7 @@ function initRadarLayer() {
     radarReady =
         !!map.getSource(RADAR_SOURCE) &&
         !!map.getLayer(RADAR_CIRCLE) &&
-        !!map.getLayer(RADAR_SECTOR);
+ !!map.getLayer(RADAR_SECTOR);
 
     console.log("RADAR READY:", radarReady);
 
@@ -277,12 +248,10 @@ function initRadarLayer() {
 
     return radarReady;
 }
+// ИНИЦИАЛИЗАЦИЯ РАДАРА//
 
 
-// =========================================
 // ОБНОВЛЕНИЕ РАДАРА
-// =========================================
-
 function updateRadar() {
 
     if (!map || !map.isStyleLoaded()) return;
@@ -348,12 +317,11 @@ if (
 
     });
 }
+// ОБНОВЛЕНИЕ РАДАРА//
 
 
-// =========================================
+
 // ПЛАВНОЕ ДВИЖЕНИЕ МАРКЕРА
-// =========================================
-
 function startMarkerAnimation() {
 
     if (animationRunning) return;
@@ -386,12 +354,12 @@ function startMarkerAnimation() {
 
     requestAnimationFrame(loop);
 }
+// ПЛАВНОЕ ДВИЖЕНИЕ МАРКЕРА//
 
 
-// =========================================
+
+
 // GPS
-// =========================================
-
 function startWatchingPosition() {
 
     if (!navigator.geolocation) {
@@ -419,8 +387,8 @@ function startWatchingPosition() {
 
             window.userCoords = coords;
 
+           
             // Первоначальная позиция
-
             if (!renderCoords) {
                 renderCoords = [...coords];
             }
@@ -429,8 +397,8 @@ function startWatchingPosition() {
                 targetCoords = [...coords];
             }
 
+           
             // Создание маркера
-
             if (!userMarker) {
 
                 userMarker = new maplibregl.Marker({
@@ -446,8 +414,8 @@ function startWatchingPosition() {
                 .addTo(map);
             }
 
+           
             // Обновление целевой позиции
-
             if (
                 distanceMeters(targetCoords, coords) >= MIN_MOVE
             ) {
@@ -455,8 +423,8 @@ function startWatchingPosition() {
                 targetCoords = [...coords];
             }
 
+           
             // Запуск анимации
-
             if (!animationRunning) {
                 startMarkerAnimation();
             }
@@ -484,10 +452,13 @@ function startWatchingPosition() {
         }
     );
 }
-/* new */
+// GPS//
 
 
 
+
+
+// СООБЩЕНИЕ ВКЛЮЧИТЕ GPS
 let gpsCheckTimer = null;
 let gpsCheckInProgress = false;
 let lastGpsError = null;
@@ -538,14 +509,12 @@ function startGpsStatusCheck() {
         checkGpsStatus();
     }, 15000);
 }
+// СООБЩЕНИЕ ВКЛЮЧИТЕ GPS//
 
 
-/* new end */
 
-// =========================================
+
 // КОМПАС
-// =========================================
-
 async function initOrientation() {
 
     if (orientationStarted) return;
@@ -621,12 +590,11 @@ async function initOrientation() {
         console.error("COMPASS ERROR:", error);
     }
 }
+// КОМПАС//
 
 
-// =========================================
+
 // КНОПКА СЛЕЖЕНИЯ
-// =========================================
-
 if (followBtn) {
 
     followBtn.onclick = async () => {
@@ -675,12 +643,10 @@ if (followBtn) {
         console.log("FOLLOWING:", following);
     };
 }
+// КНОПКА СЛЕЖЕНИЯ//
 
 
-// =========================================
 // КНОПКА ОБНОВЛЕНИЯ ПОЗИЦИИ
-// =========================================
-
 if (refreshBtn) {
 
     refreshBtn.onclick = () => {
@@ -696,14 +662,14 @@ if (refreshBtn) {
         });
     };
 }
+// КНОПКА ОБНОВЛЕНИЯ ПОЗИЦИИ//
 
 
-// =========================================
-// СОБЫТИЯ MAPLIBRE
-// =========================================
+
+
+
 
 // При первой загрузке и каждой смене стиля
-
 map.on("style.load", () => {
 
     console.log("MAP STYLE LOADED");
@@ -713,10 +679,11 @@ map.on("style.load", () => {
     initRadarLayer();
 
 });
+// При первой загрузке и каждой смене стиля//
+
+
 
 // GPS запускаем один раз после загрузки карты
-
-
 let radarInitScheduled = false;
 
 function scheduleRadarInit() {
@@ -741,7 +708,11 @@ function scheduleRadarInit() {
 
     requestAnimationFrame(checkStyle);
 }
-/* speed */
+// GPS запускаем один раз после загрузки карты//
+
+
+
+// Скорость передвижения 
 window.gpsWatchId = navigator.geolocation.watchPosition(
 (position) => {
 const speed = position.coords.speed;
@@ -812,7 +783,8 @@ function updateSpeedometer(speed) {
         )
     `;
 }
-/* speed */
+// Скорость передвижения//
+
 
 // Смена или загрузка стиля
 map.on("style.load", () => {
@@ -822,9 +794,8 @@ map.on("style.load", () => {
     radarReady = false;
 
     scheduleRadarInit();
-
 });
-
+// Смена или загрузка стиля//
 
 
 // Первоначальная загрузка карты
@@ -837,13 +808,12 @@ map.on("load", () => {
     scheduleRadarInit();
 
 });
+// Первоначальная загрузка карты//
 
 
 // Если скрипт подключился после загрузки
 if (map.loaded()) {
     startWatchingPosition();
-
-
 }
 
 if (map.isStyleLoaded()) {
