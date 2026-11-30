@@ -515,9 +515,9 @@ const themeOverlay = document.getElementById("sergek-theme-overlay");
 const THEME_STORAGE_KEY = "sergekMapTheme";
 
 const themePaths = {
-    default: "mapstyle/light.json",
-    black3: "mapstyle/test10.json",
-    blue: "mapstyle/top1.json",
+    default: "mapstyle/map26.json",
+    black3: "mapstyle/dhsbidshifu.json",
+    blue: "mapstyle/sduhfidus.json",
     green: "mapstyle/ususy.json",
     white: "mapstyle/heudhsu.json",
     dark: "mapstyle/heuehd.json",
