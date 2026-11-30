@@ -62,7 +62,7 @@ async function loadPointsAsync() {
 /* Инициализация MapLibre */
 const map = new maplibregl.Map({
   container: "map",
-style: "mapstyle/black3.json"
+style: "mapstyle/map26.json"
 ,
   center: [69.5869, 42.3417],
   zoom: 10,
@@ -544,7 +544,7 @@ function getSavedTheme() {
         console.warn("Не удалось прочитать тему:", error);
     }
 
-    return "black3";
+    return "default";
 }
 
 // Применение темы
