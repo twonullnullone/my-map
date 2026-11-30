@@ -381,7 +381,7 @@ function startWatchingPosition() {
 // СКОРОСТЬ
 const speed = pos.coords.speed;
 
-updateSpeedometer(speed);
+updateSpeedometer(90);
 
 // GPS ДИАГНОСТИКА
 console.clear();
