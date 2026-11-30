@@ -741,8 +741,9 @@ function scheduleRadarInit() {
 // GPS запускаем один раз после загрузки карты//
 
 
-/*
+
 // Скорость передвижения 
+/*
 window.gpsWatchId = navigator.geolocation.watchPosition(
 (position) => {
 const speed = position.coords.speed;
@@ -783,7 +784,7 @@ updateSpeedometer(speed);
     timeout: 10000
 }
    );
-
+*/
 
 const speedElement = document.getElementById("speedValue");
 const speedometer = document.getElementById("speedometer");
@@ -814,7 +815,7 @@ function updateSpeedometer(speed) {
     `;
 }
 // Скорость передвижения//
-*/
+
 
 // Смена или загрузка стиля
 map.on("style.load", () => {
