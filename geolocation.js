@@ -825,6 +825,8 @@ map.on("style.load", () => {
     radarReady = false;
 
     scheduleRadarInit();
+    startWatchingPosition();
+    startGpsStatusCheck();
 //    initRadarLayer();
 });
 // Смена или загрузка стиля//
@@ -833,11 +835,11 @@ map.on("style.load", () => {
 // Первоначальная загрузка карты
 map.on("load", () => {
 
-    console.log("MAP LOADED");
+   // console.log("MAP LOADED");
 
-    startWatchingPosition();
 
-    scheduleRadarInit();
+
+   // scheduleRadarInit();
 
 });
 // Первоначальная загрузка карты//
@@ -845,18 +847,18 @@ map.on("load", () => {
 
 // Если скрипт подключился после загрузки
 if (map.loaded()) {
-    startWatchingPosition();
+ //   startWatchingPosition();
 }
 
 if (map.isStyleLoaded()) {
-    scheduleRadarInit();
+ //   scheduleRadarInit();
 }
 
 map.on("load", () => {
 
-    console.log("MAP LOADED");
+ //   console.log("MAP LOADED");
 
-   startGpsStatusCheck();
+//   startGpsStatusCheck();
 });
 
 
