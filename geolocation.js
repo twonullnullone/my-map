@@ -378,6 +378,36 @@ function startWatchingPosition() {
 
             const coords = [lon, lat];
 
+// СКОРОСТЬ
+const speed = pos.coords.speed;
+
+updateSpeedometer(speed);
+
+// GPS ДИАГНОСТИКА
+console.clear();
+
+console.log("=== GPS ДИАГНОСТИКА ===");
+
+console.log("Широта:", lat);
+console.log("Долгота:", lon);
+
+console.log("Точность GPS:", pos.coords.accuracy, "м");
+
+console.log(
+    "Скорость:",
+    speed !== null
+        ? (speed * 3.6).toFixed(2) + " км/ч"
+        : "Нет данных"
+);
+
+console.log(
+    "Время:",
+    new Date(pos.timestamp).toLocaleTimeString()
+);
+
+// СКОРОСТЬ//
+
+            
             if (!validCoords(coords)) {
                 console.warn("GPS: некорректные координаты");
                 return;
@@ -668,7 +698,7 @@ if (refreshBtn) {
 
 
 
-
+/*
 // При первой загрузке и каждой смене стиля
 map.on("style.load", () => {
 
@@ -680,7 +710,7 @@ map.on("style.load", () => {
 
 });
 // При первой загрузке и каждой смене стиля//
-
+*/
 
 
 // GPS запускаем один раз после загрузки карты
@@ -711,7 +741,7 @@ function scheduleRadarInit() {
 // GPS запускаем один раз после загрузки карты//
 
 
-
+/*
 // Скорость передвижения 
 window.gpsWatchId = navigator.geolocation.watchPosition(
 (position) => {
@@ -784,7 +814,7 @@ function updateSpeedometer(speed) {
     `;
 }
 // Скорость передвижения//
-
+*/
 
 // Смена или загрузка стиля
 map.on("style.load", () => {
@@ -793,7 +823,8 @@ map.on("style.load", () => {
 
     radarReady = false;
 
-    scheduleRadarInit();
+   // scheduleRadarInit();
+    initRadarLayer();
 });
 // Смена или загрузка стиля//
 
