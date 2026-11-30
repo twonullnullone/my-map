@@ -516,8 +516,8 @@ const THEME_STORAGE_KEY = "sergekMapTheme";
 
 const themePaths = {
     default: "mapstyle/map26.json",
-    black3: "mapstyle/dhsbidshifu.json",
-    blue: "mapstyle/sduhfidus.json",
+    black3: "mapstyle/map26.json",
+    blue: "mapstyle/mapjsabdiu.json",
     green: "mapstyle/ususy.json",
     white: "mapstyle/heudhsu.json",
     dark: "mapstyle/heuehd.json",
