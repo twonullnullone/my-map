@@ -824,8 +824,8 @@ map.on("style.load", () => {
 
     radarReady = false;
 
-   // scheduleRadarInit();
-    initRadarLayer();
+    scheduleRadarInit();
+//    initRadarLayer();
 });
 // Смена или загрузка стиля//
 
