@@ -1,12 +1,12 @@
 /* Контейнер popup */
 .maplibregl-popup {
-    z-index: 8000 !important;
+    z-index: 1000 !important;
 }
 
 /* Содержимое */
 .maplibregl-popup-content {
     position: relative;
-    z-index: 8000 !important;
+    z-index: 1000 !important;
     border-radius: 30px;
     background: #faf3f3e6;
 }
@@ -14,7 +14,7 @@
 /* Кнопки */
 .popup-btn {
     position: relative;
-    z-index: 8001;
+    z-index: 1000;
 }
 
 .parent {
