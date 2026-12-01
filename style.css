@@ -477,6 +477,7 @@ font-size:16px
     cursor: pointer;
 
     z-index: 20;
+       display:none;
 }
 
 /* Только содержимое прокручивается */
@@ -492,6 +493,7 @@ font-size:16px
 }
 
 #sergek-theme-overlay.active {
+    backdrop-filter: blur(3px);
     opacity: 1;
     visibility: visible;
 }
@@ -501,6 +503,7 @@ font-size:16px
     font-weight: 700;
     margin-bottom: 18px;
     color: #fff;
+    display:none;
 }
 
 .sergek-theme-list {
