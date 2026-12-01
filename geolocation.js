@@ -431,18 +431,22 @@ console.log(
             // Создание маркера
             if (!userMarker) {
 
-                userMarker = new maplibregl.Marker({
+    const el = document.createElement("div");
 
-                    color:
-                        typeof hexColors !== "undefined" &&
-                        hexColors[4]
-                            ? hexColors[4]
-                            : "#000"
+    el.className = "user-marker";
 
-                })
-                .setLngLat(coords)
-                .addTo(map);
-            }
+    userMarker = new maplibregl.Marker({
+        element: el,
+        anchor: "center"
+    })
+    .setLngLat(coords)
+    .addTo(map);
+
+} else {
+
+    userMarker.setLngLat(coords);
+
+}
 
            
             // Обновление целевой позиции
