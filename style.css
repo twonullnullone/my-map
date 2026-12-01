@@ -394,9 +394,6 @@ font-size:16px
 
 
 
-
-
-
 #sergek-theme-open {
     position: fixed;
     bottom: 25px;
@@ -409,68 +406,62 @@ font-size:16px
     position: fixed;
     inset: 0;
     z-index: 2000;
+
     background: rgba(0,0,0,.25);
     opacity: 0;
     visibility: hidden;
+
     transition: .3s;
 }
 
 #sergek-theme-sheet {
     position: fixed;
-    left: 0;
+    left: 2%;
     bottom: 0;
-    z-index: 2000;
+    z-index: 2001;
 
     width: 96%;
-    height: 65vh;
     height: 65dvh;
+
     box-sizing: border-box;
-
-    padding: 28px 20px;
-    padding-bottom: calc(25px + env(safe-area-inset-bottom));
-
     border-radius: 50px 50px 0 0;
 
-    background: rgba(35,35,35,100%);
+    background: rgba(35,35,35,1);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
 
     transform: translateY(105%);
     transition: transform .45s cubic-bezier(.22,1,.36,1);
 
-    overflow-y: auto;
+    overflow: hidden;
     pointer-events: none;
-    margin: 2% 2% 0 2%;
-     padding: 60px 10px 60px 10px;
 }
-
-div#sergek-theme-sheet::before {
-    content: "";
-    position: fixed;
-    width: 0;
-    width: 100px;
-    height: 10px;
-    background: #4f4f4f;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 8px;
-    border-radius: 20px;
-}
-
 
 #sergek-theme-sheet.active {
     transform: translateY(0);
     pointer-events: auto;
 }
 
-#sergek-theme-overlay.active {
-    opacity: 1;
-    visibility: visible;
+/* Верхняя полоска */
+.sergek-theme-handle {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 45px;
+    height: 5px;
+
+    border-radius: 20px;
+    background: #4f4f4f;
+
+    z-index: 10;
 }
 
+/* Кнопка закрытия */
 #sergek-theme-close {
     position: absolute;
-    top: -55px;
+    top: 8px;
     right: 20px;
 
     width: 42px;
@@ -481,15 +472,35 @@ div#sergek-theme-sheet::before {
 
     background: rgba(30,30,30,.65);
     color: white;
+
     font-size: 27px;
     cursor: pointer;
+
+    z-index: 20;
+}
+
+/* Только содержимое прокручивается */
+#sergek-theme-content {
+    position: absolute;
+    inset: 60px 0 0 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    box-sizing: border-box;
+    padding: 10px 10px calc(60px + env(safe-area-inset-bottom));
+}
+
+#sergek-theme-overlay.active {
+    opacity: 1;
+    visibility: visible;
 }
 
 .sergek-theme-title {
     font-size: 19px;
     font-weight: 700;
     margin-bottom: 18px;
-    color: #222;
+    color: #fff;
 }
 
 .sergek-theme-list {
@@ -502,8 +513,10 @@ div#sergek-theme-sheet::before {
     display: flex;
     align-items: center;
     gap: 12px;
+
     padding: 11px;
     border-radius: 12px;
+
     color: #fff;
     cursor: pointer;
 }
@@ -517,6 +530,9 @@ div#sergek-theme-sheet::before {
     height: 18px;
     accent-color: #fff;
 }
+
+
+
 
 
 
