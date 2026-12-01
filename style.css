@@ -534,6 +534,35 @@ font-size:16px
     accent-color: #fff;
 }
 
+.sergek-theme-list input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 40px;
+    height: 22px;
+    min-width: 40px;
+
+    border-radius: 6px;
+    background: #6e6e6e;
+
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.sergek-theme-list input[type="radio"]:checked {
+    background: #36A2FF;
+}
+
+.sergek-theme-list input[type="radio"]:checked::after {
+    content: "";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+}
 
 
 
