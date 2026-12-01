@@ -38,7 +38,7 @@
     flex-direction: column;
     gap: 16px;
 
-    filter:blur(4px);
+    backdrop-filter: blur(7px);
     padding: 10px 5px 10px 5px;
 
      
