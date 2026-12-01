@@ -10,7 +10,7 @@
         0 0 0 6px rgba(38,140,255,0.15);
 
     position: relative;
-    z-index:3000;
+    z-index:2998;
 }
 
 .user-marker::before {
