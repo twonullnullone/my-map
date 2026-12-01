@@ -392,35 +392,41 @@
   </div>
 </div>
 
-<!--<button id="sergek-theme-open">Стили карты</button>-->
-
-<div id="sergek-theme-overlay"></div>
-
 <div id="sergek-theme-sheet">
 
+    <!-- Полоска сверху -->
+    <div class="sergek-theme-handle"></div>
+
+    <!-- Кнопка закрытия -->
     <button id="sergek-theme-close">×</button>
 
-    <!--<div class="sergek-theme-title">Стиль карты</div>-->
+    <!-- Прокручиваемое содержимое -->
+    <div id="sergek-theme-content">
 
-    <div class="sergek-theme-list">
-        <label><input type="radio" name="sergek-theme" value="default" checked >Standard</label>
-        <label><input type="radio" name="sergek-theme" value="orange">Orange</label>
-        <label><input type="radio" name="sergek-theme" value="blue"> Blue</label>
-        <label><input type="radio" name="sergek-theme" value="green"> Green</label>
-        <label><input type="radio" name="sergek-theme" value="white"> White</label>
-        <label><input type="radio" name="sergek-theme" value="dark"> Dark</label>
-        <label><input type="radio" name="sergek-theme" value="light"> Light</label>
-        <label><input type="radio" name="sergek-theme" value="gray"> Gray</label>
-        <label><input type="radio" name="sergek-theme" value="night"> Night</label>
-        <label><input type="radio" name="sergek-theme" value="pastel"> Pastel</label>
-        <label><input type="radio" name="sergek-theme" value="retro"> Retro</label>
-        <label><input type="radio" name="sergek-theme" value="terrain"> Terrain</label>
-        <label><input type="radio" name="sergek-theme" value="satellite"> Satellite</label>
-        <label><input type="radio" name="sergek-theme" value="minimal"> Minimal</label>
-        <label><input type="radio" name="sergek-theme" value="contrast"> Contrast</label>
+        <div class="sergek-theme-title">Стиль карты</div>
+
+        <div class="sergek-theme-list">
+            <label><input type="radio" name="sergek-theme" value="default" checked> Standard</label>
+            <label><input type="radio" name="sergek-theme" value="orange"> Orange</label>
+            <label><input type="radio" name="sergek-theme" value="blue"> Blue</label>
+            <label><input type="radio" name="sergek-theme" value="green"> Green</label>
+            <label><input type="radio" name="sergek-theme" value="white"> White</label>
+            <label><input type="radio" name="sergek-theme" value="dark"> Dark</label>
+            <label><input type="radio" name="sergek-theme" value="light"> Light</label>
+            <label><input type="radio" name="sergek-theme" value="gray"> Gray</label>
+            <label><input type="radio" name="sergek-theme" value="night"> Night</label>
+            <label><input type="radio" name="sergek-theme" value="pastel"> Pastel</label>
+            <label><input type="radio" name="sergek-theme" value="retro"> Retro</label>
+            <label><input type="radio" name="sergek-theme" value="terrain"> Terrain</label>
+            <label><input type="radio" name="sergek-theme" value="satellite"> Satellite</label>
+            <label><input type="radio" name="sergek-theme" value="minimal"> Minimal</label>
+            <label><input type="radio" name="sergek-theme" value="contrast"> Contrast</label>
+        </div>
+
     </div>
-
 </div>
+
+    
     <script>
 function openModal(id) {
     const modal = document.getElementById(id);
