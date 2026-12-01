@@ -292,14 +292,14 @@
 
 #bottomSlider .slide.prev {
 
-    transform: translateX(-100%);
+    transform: translateX(-300%);
 }
 
 /* Следующие экраны */
 
 #bottomSlider .slide.next {
 
-    transform: translateX(100%);
+    transform: translateX(300%);
 }
 
 
@@ -347,8 +347,8 @@
     width: 100%;
 }
 #bottomSlider .slide.active {
-    opacity: 1;
-    /*visibility: visible;*/
+
+    visibility: visible;
     transform: translateX(0);
     pointer-events: auto;
 }
