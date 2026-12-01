@@ -34,7 +34,8 @@
 .blur-background {
    width:100%;
    height:100%;
-   backdrop-filter: blur(5px);
+   backdrop-filter: blur(6px);
+   transition:2s;
    }
    
    
@@ -44,7 +45,7 @@
     flex-direction: column;
     gap: 16px;
 
-    
+    transition:2s;
     padding: 10px 5px 10px 5px;
 
      
