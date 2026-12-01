@@ -65,6 +65,7 @@
 
 /* мягкое цветное свечение */
 .panel-content::before {
+   display:none;
     content: "";
 
     position: absolute;
