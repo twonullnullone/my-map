@@ -354,11 +354,11 @@
 }
 
 #bottomSlider .slide.prev {
-    transform: translateX(-100%);
+    transform: translateX(-200%);
 }
 
 #bottomSlider .slide.next {
-    transform: translateX(100%);
+    transform: translateX(200%);
 }
 /* Панели управления */
 
