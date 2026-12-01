@@ -330,9 +330,38 @@ button {
 }
 
 
+/*new*/
+input[type="checkbox"] {
+    appearance: none;
 
+    width: 20px;
+    height: 20px;
 
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 5px;
 
+    background: rgba(255,255,255,0.05);
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+input[type="checkbox"]:checked {
+    background: #36A2FF;
+    border-color: #36A2FF;
+}
+
+input[type="checkbox"]:checked::after {
+    content: "✓";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+/*new*/
 
 
 
