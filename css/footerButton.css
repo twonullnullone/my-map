@@ -262,7 +262,7 @@
 
     width: 100%;
 
-    opacity: 0;
+    
     visibility: hidden;
 
     transform: translateX(100%);
@@ -279,7 +279,8 @@
 /* Активный экран */
 
 #bottomSlider .slide.active {
-
+      
+    opacity:1;
     visibility: visible;
 
     transform: translateX(0);
@@ -347,7 +348,7 @@
 }
 #bottomSlider .slide.active {
 
-    visibility: visible;
+        
     transform: translateX(0);
     pointer-events: auto;
 }
