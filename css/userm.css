@@ -69,17 +69,28 @@
 }
 
 .gps-buttons {
-    display: grid;
+    display: grid !important;
 
     width: 280px;
     height: 220px;
 
     grid-template-columns: repeat(5, 1fr);
     grid-template-rows: repeat(5, 1fr);
-
     gap: 8px;
 }
 
+.gps-buttons button {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    width: 100%;
+    height: 100%;
+
+    background: red !important;
+    border: 2px solid white !important;
+    border-radius: 8px;
+}
 /* Общий стиль кнопок */
 .gps-buttons .gps-btn {
     display: block;
