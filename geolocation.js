@@ -358,6 +358,34 @@ function startMarkerAnimation() {
 
 
 
+//radar
+function getDistance(start, end) {
+
+    const R = 6371000;
+
+    const toRad = deg => deg * Math.PI / 180;
+
+    const lat1 = toRad(start[1]);
+    const lat2 = toRad(end[1]);
+
+    const dLat = lat2 - lat1;
+    const dLon = toRad(end[0] - start[0]);
+
+    const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1) * Math.cos(lat2) *
+        Math.sin(dLon / 2) ** 2;
+
+    return R * 2 * Math.atan2(
+        Math.sqrt(a),
+        Math.sqrt(1 - a)
+    );
+}
+
+
+//radar
+
+
 
 // GPS
 function startWatchingPosition() {
@@ -611,11 +639,10 @@ gpsBtn.onclick = () => {
 
 if (previousHeadingCoords) {
 
-    const distance = turf.distance(
-        turf.point(previousHeadingCoords),
-        turf.point(coords),
-        { units: "meters" }
-    );
+const distance = getDistance(
+    previousHeadingCoords,
+    coords
+);
 
     // Игнорируем GPS-дрожание
     if (distance > 3) {
