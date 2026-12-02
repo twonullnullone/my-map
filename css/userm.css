@@ -35,7 +35,7 @@
 
 */
 
-/* USER MARKER */
+
 
 .user-marker {
     width: 22px;
@@ -59,17 +59,7 @@
     animation: gpsPulse 2s infinite;
 }
 
-@keyframes gpsPulse {
-    0% {
-        transform: scale(0.7);
-        opacity: 0.8;
-    }
 
-    100% {
-        transform: scale(1.5);
-        opacity: 0;
-    }
-}
 
 
 /* MAPLIBRE POPUP */
@@ -158,3 +148,14 @@
     grid-row-start: 4;
 }
 
+@keyframes gpsPulse {
+    0% {
+        transform: scale(0.7);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
