@@ -455,48 +455,23 @@ if (!userMarker) {
     const el = document.createElement("div");
     el.className = "user-marker";
 
-    const popupContent = document.createElement("div");
-    popupContent.className = "user-popup";
-
-    popupContent.innerHTML = `
-        <div class="gps-grid">
-
-            <div class="gps-status">
-                <span class="gps-dot"></span>
-            </div>
-
-            <div class="gps-coordinates">
-                <strong class="gps-lat"></strong>
-                <strong class="gps-lng"></strong>
-            </div>
-
-            <div class="gps-accuracy">
-                <strong class="gps-accuracy-value"></strong>
-            </div>
-
-            <div class="gps-altitude">
-                <strong class="gps-altitude-value"></strong>
-            </div>
-
-            <div class="gps-speed">
-                <strong class="gps-speed-value"></strong>
-            </div>
-
-            <div class="gps-heading">
-                <strong class="gps-heading-value"></strong>
-            </div>
-
-        </div>
-    `;
-
     const popup = new maplibregl.Popup({
         closeButton: false,
         closeOnClick: false,
         anchor: "bottom",
         offset: 25,
         className: "sergek-user-popup"
-    })
-    .setDOMContent(popupContent);
+    });
+
+    popup.setHTML(`
+        <div class="gps-buttons">
+            <button class="gps-btn gps-btn-coordinates">⌖</button>
+            <button class="gps-btn gps-btn-accuracy">◎</button>
+            <button class="gps-btn gps-btn-altitude">⌁</button>
+            <button class="gps-btn gps-btn-speed">↗</button>
+            <button class="gps-btn gps-btn-heading">➤</button>
+        </div>
+    `);
 
     userMarker = new maplibregl.Marker({
         element: el,
@@ -513,7 +488,6 @@ if (!userMarker) {
     userMarker.setLngLat(coords);
 
 }
-
            
             // Обновление целевой позиции
             if (
