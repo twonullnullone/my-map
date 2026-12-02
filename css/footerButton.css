@@ -236,7 +236,7 @@
     position: fixed;
 
     left: 50%;
-    bottom: 15px;
+    bottom: 23px;
 
     transform: translateX(-50%);
 
@@ -328,7 +328,7 @@
 #bottomSlider {
     position: fixed;
     left: 50%;
-    bottom: 15px;
+    bottom: 23px;
     transform: translateX(-50%);
 
     width: 100%;
