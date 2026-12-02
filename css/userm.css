@@ -33,110 +33,224 @@
 /*jhsdiafuhodsfhoids*/
 
     
-.user-popup {
-    width: 260px;
-    padding: 12px;
+/* ===== USER MARKER ===== */
 
-    border-radius: 16px;
+.user-marker {
+    width: 22px;
+    height: 22px;
 
-    background: rgba(25, 29, 36, 0.88);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: #268CFF;
+    border: 4px solid #fff;
+    border-radius: 50%;
 
-    border: 1px solid rgba(255,255,255,0.12);
+    position: relative;
 
     box-shadow:
-        0 8px 30px rgba(0,0,0,0.25),
-        inset 0 1px 0 rgba(255,255,255,0.06);
-
-    color: white;
-    font-family: sans-serif;
+        0 2px 8px rgba(0,0,0,0.35),
+        0 0 0 6px rgba(38,140,255,0.15);
 }
 
-.parent {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: repeat(5, 1fr);
-    gap: 8px;
-}
+.user-marker::before {
+    content: "";
 
-.parent > div {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-}
+    position: absolute;
+    inset: -9px;
 
-.parent span {
-    font-size: 9px;
-    letter-spacing: 0.7px;
-    color: #929eae;
-}
-
-.parent strong {
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.div1 {
-    grid-column: span 5;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center;
-    gap: 7px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-
-.div1 span:last-child {
-    color: #55d99a;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.gps-dot {
-    width: 7px;
-    height: 7px;
     border-radius: 50%;
-    background: #42df91;
-    box-shadow: 0 0 8px #42df91;
+    background: rgba(38,140,255,0.2);
+
+    animation: gpsPulse 2s infinite;
 }
 
-.div2 {
-    grid-row: span 3 / span 3;
-    grid-column: span 3;
-}
-
-.div2 strong {
-    font-size: 14px;
-}
-
-.div3 {
-    grid-column: span 2;
-    grid-column-start: 1;
-    grid-row-start: 5;
-}
-
-.div4 {
-    grid-row: span 2;
-    grid-column-start: 1;
-    grid-row-start: 3;
-}
-
-.div5 {
-    grid-column-start: 2;
-    grid-row-start: 4;
-}
-
-.div6 {
-    grid-column-start: 1;
-    grid-row-start: 2;
-}
+@keyframes gpsPulse {
+    0% {
+        transform: scale(0.7);
+        opacity: 0.8;
+    }
 
     100% {
         transform: scale(1.8);
         opacity: 0;
     }
 }
+
+
+/* ===== POPUP CONTAINER ===== */
+
+.sergek-user-popup {
+    z-index: 9000;
+}
+
+.sergek-user-popup .maplibregl-popup-content {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.sergek-user-popup .maplibregl-popup-tip {
+    display: none;
+}
+
+
+/* ===== GPS CARD ===== */
+
+.user-popup {
+    width: 260px;
+    box-sizing: border-box;
+    padding: 13px;
+
+    color: #fff;
+
+    background: rgba(22, 27, 35, 0.90);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 17px;
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.30),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+}
+
+
+/* ===== GRID ===== */
+
+.user-popup .parent {
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+
+    gap: 8px;
+}
+
+.user-popup .parent > div {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 4px;
+}
+
+
+/* ===== TEXT ===== */
+
+.user-popup span {
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 0.7px;
+
+    color: #8995a5;
+}
+
+.user-popup strong {
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #f4f7fb;
+
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ===== GPS STATUS ===== */
+
+.user-popup .div1 {
+    grid-column: span 5;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 8px;
+
+    padding-bottom: 9px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.user-popup .div1 span:last-child {
+    color: #55d99a;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* GPS INDICATOR */
+
+.user-popup .gps-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #42df91;
+
+    box-shadow: 0 0 9px rgba(66,223,145,0.7);
+}
+
+
+/* ===== GRID AREAS ===== */
+
+.user-popup .div2 {
+    grid-row: span 3 / span 3;
+    grid-column: span 3;
+}
+
+.user-popup .div2 strong {
+    font-size: 14px;
+}
+
+.user-popup .div3 {
+    grid-column: span 2;
+    grid-column-start: 1;
+    grid-row-start: 5;
+}
+
+.user-popup .div4 {
+    grid-row: span 2 / span 2;
+    grid-column-start: 1;
+    grid-row-start: 3;
+}
+
+.user-popup .div5 {
+    grid-column-start: 2;
+    grid-row-start: 4;
+}
+
+.user-popup .div6 {
+    grid-column-start: 1;
+    grid-row-start: 2;
+}
+
+
+/* ===== HOVER EFFECT ===== */
+
+@media (hover: hover) {
+    .user-popup {
+        transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .user-popup:hover {
+        border-color: rgba(255,255,255,0.22);
+
+        box-shadow:
+            0 10px 35px rgba(0,0,0,0.35),
+            inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+}
+
