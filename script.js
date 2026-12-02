@@ -506,7 +506,7 @@ reloadPoints().then(() => {
 
 
 //copy
-
+console.log(activePoints);
 document.querySelector(".modal-contents").addEventListener("click", async (e) => {
 
     const rect = e.currentTarget.getBoundingClientRect();
