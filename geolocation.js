@@ -457,10 +457,13 @@ if (!userMarker) {
 
     const popup = new maplibregl.Popup({
         closeButton: false,
-        closeOnClick: false,
+        closeOnClick: true,
+        closeOnMove: false,
         anchor: "bottom",
         offset: 25,
-        className: "sergek-user-popup"
+        className: "sergek-user-popup",
+        focusAfterOpen: false,
+        maxWidth: "none"
     });
 
     popup.setHTML(`
@@ -481,6 +484,7 @@ if (!userMarker) {
     .setPopup(popup)
     .addTo(map);
 
+    // Открываем Popup один раз
     popup.addTo(map);
 
 } else {
@@ -488,7 +492,6 @@ if (!userMarker) {
     userMarker.setLngLat(coords);
 
 }
-           
             // Обновление целевой позиции
             if (
                 distanceMeters(targetCoords, coords) >= MIN_MOVE
