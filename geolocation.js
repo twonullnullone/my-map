@@ -495,6 +495,13 @@ if (!userMarker) {
 
   /*  popup.addTo(map);*/
 
+
+const speedBtn = popup.getElement().querySelector(".gps-btn-speed");
+
+speedBtn.addEventListener("click", () => {
+    document.querySelector(".speed-scale")?.classList.toggle("active");
+});
+
 } else {
 
     userMarker.setLngLat(coords);
