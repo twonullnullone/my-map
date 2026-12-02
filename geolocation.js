@@ -384,7 +384,7 @@ const speed = pos.coords.speed;
 updateSpeedometer(speed);
 
 // GPS ДИАГНОСТИКА
-console.clear();
+//console.clear();
 
 console.log("=== GPS ДИАГНОСТИКА ===");
 
