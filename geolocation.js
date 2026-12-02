@@ -466,24 +466,24 @@ if (!userMarker) {
             </div>
 
             <div class="gps-coordinates">
-                <strong class="gps-lat">--</strong>
-                <strong class="gps-lng">--</strong>
+                <strong class="gps-lat"></strong>
+                <strong class="gps-lng"></strong>
             </div>
 
             <div class="gps-accuracy">
-                <strong class="gps-accuracy-value">-- м</strong>
+                <strong class="gps-accuracy-value"></strong>
             </div>
 
             <div class="gps-altitude">
-                <strong class="gps-altitude-value">-- м</strong>
+                <strong class="gps-altitude-value"></strong>
             </div>
 
             <div class="gps-speed">
-                <strong class="gps-speed-value">0</strong>
+                <strong class="gps-speed-value"></strong>
             </div>
 
             <div class="gps-heading">
-                <strong class="gps-heading-value">--</strong>
+                <strong class="gps-heading-value"></strong>
             </div>
 
         </div>
