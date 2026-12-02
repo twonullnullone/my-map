@@ -135,7 +135,7 @@
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     text-align:center;
-    color:black;
+    color:white;
 }
 
 .sergek-user-popup .maplibregl-popup-tip {
@@ -155,7 +155,7 @@
     grid-template-rows: repeat(5, 1fr);
 
     gap: 3px;
-      color:black;
+      color:white;
 }
 
 /* BUTTONS */
@@ -183,47 +183,47 @@
 
 .gps-btn-coordinates {
     grid-row: span 2 / span 2;
-       background:#a9aaa8f0
-      color:black;
+       background:#DCDCDC;
+      color:white;
 }
 
 .gps-btn-accuracy {
     grid-row: span 2 / span 2;
     grid-column-start: 2;
     grid-row-start: 2;
-      background:#725e5e00;
-      color:black;
+      background:#C0C0C0;
+      color:white;
 }
 
 .gps-btn-altitude {
     grid-column: span 2 / span 2;
     grid-column-start: 1;
     grid-row-start: 5;
-       background:#7fdbfe;
-      color:black;
+       background:#708090;
+      color:white;
 }
 
 .gps-btn-speed {
     grid-row: span 2 / span 2;
     grid-column-start: 1;
     grid-row-start: 3;
-        background:#201e1e;
-      color:black;
+        background:#808080;
+      color:white;
 }
 
 .gps-btn-heading {
     grid-column-start: 2;
     grid-row-start: 4;
-       background:#ff0000;
-      color:black;
+       background:#696969;
+      color:white;
     
 }
 
 .gps-btn-new {
     grid-column: 2;
     grid-row: 1;
-       background:#aee4cb;
-      color:black;
+       background:#36454F;
+      color:white;
 }
 
 @keyframes gpsPulse {
