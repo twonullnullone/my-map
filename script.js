@@ -507,10 +507,19 @@ reloadPoints().then(() => {
 
 //copy
 
+console.log(activePoints);
+document.addEventListener("click", async (e) => {
+    if (!e.target.closest(".copyLine")) return;
 
+    const coordinates = activePoints
+        .map(p => `${p.name}: ${p.lat}, ${p.lon}`)
+        .join("\n");
 
+    await navigator.clipboard.writeText(coordinates);
+    showAlert(`Скопировано точек: ${activePoints.length}`);
+});
 
-
+/*
 document.querySelector(".modal-content").addEventListener("click", async (e) => {
 
     const rect = e.currentTarget.getBoundingClientRect();
@@ -533,7 +542,7 @@ document.querySelector(".modal-content").addEventListener("click", async (e) => 
         showAlert("Не удалось скопировать");
     }
 });
-console.log(activePoints);   
+console.log(activePoints);   */
 /*
 document.querySelector(".modal-contents").addEventListener("click", async (e) => {
 
