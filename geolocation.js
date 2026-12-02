@@ -541,12 +541,12 @@ speedBtn.onclick = () => {
             </div>
 
             <div class="gps-buttons">
-                <button class="gps-btn gps-btn-coordinates"></button>
-                <button class="gps-btn gps-btn-accuracy"></button>
-                <button class="gps-btn gps-btn-altitude"></button>
-                <button class="gps-btn gps-btn-speed"></button>
-                <button class="gps-btn gps-btn-heading"></button>
-                <button class="gps-btn gps-btn-new"></button>
+                <button class="gps-btn gps-btn-coordinates">LOC</button>
+                <button class="gps-btn gps-btn-accuracy">GPS-навигация и контроль скорости</button>
+                <button class="gps-btn gps-btn-altitude">STREET</button>
+                <button class="gps-btn gps-btn-speed">SPEEDOMETER</button>
+                <button class="gps-btn gps-btn-heading">PING</button>
+                <button class="gps-btn gps-btn-new">RADAR</button>
             </div>
 
         </div>
