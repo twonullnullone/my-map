@@ -149,6 +149,12 @@
     grid-row-start: 4;
 }
 
+.gps-btn-new {
+      grid-row: span 2 / span 2;
+    grid-column-start: 1;
+    grid-row-start: 3;
+}
+
 @keyframes gpsPulse {
     0% {
         transform: scale(0.7);
