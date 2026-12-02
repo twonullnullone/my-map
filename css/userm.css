@@ -82,7 +82,16 @@
         0 0 8px rgba(54, 162, 255, 0.8);
 }
 
+.direction-ring {
+    transform: translate(-50%, -50%) scale(1) rotate(var(--heading, 0deg));
+    transition: transform 0.3s ease;
+    transform-origin: center;
+}
 
+/* Выключенное состояние */
+.user-marker.direction-off .direction-ring {
+    transform: translate(-50%, -50%) scale(0) rotate(var(--heading, 0deg));
+}
 
 /*radar*/
 .user-marker {
