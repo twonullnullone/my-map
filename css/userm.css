@@ -115,7 +115,7 @@
     border: 1px solid #93a2ba00;
     border-radius: 20px;
 
-    background: #404040;
+
 
     cursor: pointer;
 }
@@ -124,34 +124,41 @@
 
 .gps-btn-coordinates {
     grid-row: span 2 / span 2;
+       background:#a9aaa8f0
 }
 
 .gps-btn-accuracy {
     grid-row: span 2 / span 2;
     grid-column-start: 2;
     grid-row-start: 2;
+      background:#725e5e00;
 }
 
 .gps-btn-altitude {
     grid-column: span 2 / span 2;
     grid-column-start: 1;
     grid-row-start: 5;
+       background:#7fdbfe;
 }
 
 .gps-btn-speed {
     grid-row: span 2 / span 2;
     grid-column-start: 1;
     grid-row-start: 3;
+        background:#201e1e;
 }
 
 .gps-btn-heading {
     grid-column-start: 2;
     grid-row-start: 4;
+       background:#ff0000;
+    
 }
 
 .gps-btn-new {
     grid-column: 2;
     grid-row: 1;
+       background:#aee4cb;
 }
 
 @keyframes gpsPulse {
