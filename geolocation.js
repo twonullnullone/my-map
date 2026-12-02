@@ -621,7 +621,7 @@ previousHeadingCoords = coords;
     });
                 //radar
 const gpsBtn = popup.getElement()
-    .querySelector(".gps-btn-coordinates");
+    .querySelector(".gps-btn");
 
 gpsBtn.onclick = () => {
     const marker = userMarker.getElement();
