@@ -81,11 +81,19 @@
     box-shadow:
         0 0 8px rgba(54, 162, 255, 0.8);
 }
-
+/*
 .direction-ring {
     transform: translate(-50%, -50%) scale(1) rotate(var(--heading, 0deg));
     transition: transform 0.3s ease;
     transform-origin: center;
+}
+*/
+.direction-ring {
+    transform:
+        translate(-50%, -50%)
+        rotate(calc(var(--heading, 0deg) - var(--map-bearing, 0deg)));
+
+    transition: transform 0.2s ease;
 }
 
 /* Выключенное состояние */
