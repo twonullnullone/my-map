@@ -591,6 +591,17 @@ previousHeadingCoords = coords;
         };
 
     });
+                //radar
+const gpsBtn = popup.getElement()
+    .querySelector(".gps-btn-coordinates");
+
+gpsBtn.onclick = () => {
+    const marker = userMarker.getElement();
+
+    marker.classList.toggle("direction-off");
+};
+
+                //radar
 
 } else {
 
