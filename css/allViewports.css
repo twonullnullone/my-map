@@ -112,7 +112,7 @@
 }
 
 .modal-content::after {
-    content: "S";
+    content: "⧉";
     position: absolute;
     top: -50px;
     right: 50%;
