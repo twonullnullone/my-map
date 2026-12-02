@@ -511,8 +511,6 @@ reloadPoints().then(() => {
 
 
 
-
-console.log(activePoints); 
 document.querySelector(".modal-content").addEventListener("click", async (e) => {
 
     const rect = e.currentTarget.getBoundingClientRect();
@@ -535,6 +533,7 @@ document.querySelector(".modal-content").addEventListener("click", async (e) => 
         showAlert("Не удалось скопировать");
     }
 });
+console.log(activePoints);   
 /*
 document.querySelector(".modal-contents").addEventListener("click", async (e) => {
 
