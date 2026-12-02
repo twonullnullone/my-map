@@ -135,7 +135,7 @@
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     text-align:center;
-    color:white;
+    color:black;
 }
 
 .sergek-user-popup .maplibregl-popup-tip {
@@ -155,7 +155,7 @@
     grid-template-rows: repeat(5, 1fr);
 
     gap: 3px;
-      color:white;
+      color:black;
 }
 
 /* BUTTONS */
@@ -175,7 +175,7 @@
     border-radius: 20px;
 
 
-  color:black;
+  color:white;
     cursor: pointer;
 }
 
