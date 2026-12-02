@@ -36,7 +36,55 @@
 */
 
 
+/*radar*/
 
+/* DIRECTION RING */
+
+.direction-ring {
+    position: absolute;
+
+    width: 62px;
+    height: 62px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--heading, 0deg));
+
+    border: 1px solid rgba(38, 140, 255, 0.45);
+    border-radius: 50%;
+
+    transition: transform 0.3s ease;
+
+    pointer-events: none;
+}
+
+/* MOVING BALL */
+
+.direction-ball {
+    position: absolute;
+
+    width: 7px;
+    height: 7px;
+
+    left: 50%;
+    top: -4px;
+
+    transform: translateX(-50%);
+
+    background: #36A2FF;
+    border: 1px solid white;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px rgba(54, 162, 255, 0.8);
+}
+
+
+
+/*radar*/
 .user-marker {
     width: 22px;
     height: 22px;
