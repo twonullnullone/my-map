@@ -498,10 +498,19 @@ if (!userMarker) {
 const speedBtn = popup.getElement()
     .querySelector(".gps-btn-speed");
 
-speedBtn.addEventListener("click", () => {
-    document.getElementById("speedometer")
-        .classList.toggle("active");
-});
+speedBtn.onclick = () => {
+
+    const speedometer = document.getElementById("speedometer");
+
+    if (!speedometer) {
+        console.error("Speedometer не найден!");
+        return;
+    }
+
+    speedometer.classList.toggle("active");
+
+    console.log("Speedometer:", speedometer.classList.contains("active"));
+};
 
 } else {
 
