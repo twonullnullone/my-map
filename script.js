@@ -506,6 +506,7 @@ reloadPoints().then(() => {
 
 
 //copy
+/*
 console.log(activePoints); 
 document.querySelector(".modal-contents").addEventListener("click", async (e) => {
 
@@ -528,8 +529,34 @@ document.querySelector(".modal-contents").addEventListener("click", async (e) =>
         console.error("Ошибка копирования:", error);
         showAlert("Не удалось скопировать");
     }
-});
+});*/
+document.querySelector(".modal-contents").addEventListener("click", async (e) => {
 
+    const rect = e.currentTarget.getBoundingClientRect();
+
+    // Проверка попадания в кнопку
+    const clickX = e.clientX - rect.left;
+    const clickY = e.clientY - rect.top;
+
+    if (
+        clickX < rect.width - 140 ||
+        clickY < 10 ||
+        clickY > 45
+    ) return;
+
+    const coordinates = activePoints
+        .map(p => `${p.name}: ${p.lat}, ${p.lon}`)
+        .join("\n");
+
+    try {
+        await navigator.clipboard.writeText(coordinates);
+        showAlert(`Скопировано точек: ${activePoints.length}`);
+    } catch (error) {
+        console.error(error);
+        showAlert("Ошибка копирования");
+    }
+});
+console.log(activePoints); 
 //copy
 
 
