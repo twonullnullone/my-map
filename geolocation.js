@@ -666,6 +666,13 @@ const distance = getDistance(
             previousHeadingCoords,
             coords
         );
+        
+        const ring = userMarker.getElement()
+    .querySelector(".direction-ring");
+
+if (ring) {
+    ring.style.setProperty("--heading", `${bearing}deg`);
+}
 
         userMarker.getElement().style.setProperty(
             "--heading",
@@ -1085,7 +1092,15 @@ map.on("style.load", () => {
     startGpsStatusCheck();
 //    initRadarLayer();
 });
-// Смена или загрузка стиля//
+
+map.on("rotate", () => {
+    if (!userMarker) return;
+
+    userMarker.getElement().style.setProperty(
+        "--map-bearing",
+        `${map.getBearing()}deg`
+    );
+});
 
 
 // Первоначальная загрузка карты
