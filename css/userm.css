@@ -41,209 +41,106 @@
 
 /* USER MARKER */
 
-.user-marker {
-    width: 22px;
-    height: 22px;
-    position: relative;
-
-    background: #858585;
-    border: 4px solid #e5e5e5;
-    border-radius: 50%;
-
-    box-shadow: 0 2px 8px #0005;
-}
-
-.user-marker::before {
-    content: "";
-    position: absolute;
-    inset: -9px;
-
-    border-radius: 50%;
-    background: #99999935;
-
-    animation: gpsPulse 2s infinite;
-}
-
-@keyframes gpsPulse {
-    0% {
-        transform: scale(0.7);
-        opacity: 0.8;
-    }
-
-    100% {
-        transform: scale(1.8);
-        opacity: 0;
-    }
-}
-
-
-/* POPUP */
-
-.sergek-user-popup {
-    z-index: 9000;
-}
-
-.sergek-user-popup .maplibregl-popup-content {
-    padding: 0;
-    background: transparent;
-    box-shadow: none;
-}
-
-.sergek-user-popup .maplibregl-popup-tip {
-    display: none;
-}
-
-
-/* MAIN CONTAINER */
-
-.user-popup {
-    width: 230px;
-    box-sizing: border-box;
-    padding: 12px;
-
-    background: rgba(35, 35, 35, 0.92);
-
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-
-    border: 1px solid #ffffff20;
-    border-radius: 15px;
-
-    box-shadow: 0 8px 25px #0004;
-
-    color: #fff;
-    font-family: sans-serif;
-}
-
 
 /* GRID */
 
 .gps-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: repeat(5, 1fr);
-    gap: 7px;
+    grid-template-rows: 32px 38px 38px 38px;
+    gap: 6px;
 }
 
 .gps-grid > div {
     min-width: 0;
-    min-height: 30px;
+    min-height: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-radius: 8px;
-    background: #ffffff0b;
-
-    border: 1px solid #ffffff0a;
+    border-radius: 9px;
+    border: 1px solid #ffffff12;
+    
+    box-sizing: border-box;
 }
 
 
-/* GPS STATUS */
+/* STATUS */
 
 .gps-status {
-    grid-column: span 5;
-    min-height: 9px !important;
+    grid-column: 1 / -1;
+
+    background: #555555 !important;
 
     justify-content: flex-end !important;
-    padding: 3px 5px;
-
-    background: transparent !important;
-    border: none !important;
-}
-
-.gps-dot {
-    width: 6px;
-    height: 6px;
-
-    border-radius: 50%;
-    background: #bdbdbd;
-
-    box-shadow: 0 0 7px #ffffff55;
+    padding: 0 10px;
 }
 
 
 /* COORDINATES */
 
 .gps-coordinates {
-    grid-column: span 3;
-    grid-row: span 3;
+    grid-column: 1 / 4;
+    grid-row: 2 / 5;
 
     flex-direction: column;
     align-items: flex-start !important;
+    justify-content: center;
 
-    padding: 8px;
-}
+    padding: 10px;
 
-.gps-coordinates strong {
-    font-size: 12px;
+    background: #484848 !important;
 }
 
 
 /* ACCURACY */
 
 .gps-accuracy {
-    grid-column: span 2;
-    grid-row: span 1;
+    grid-column: 4 / 6;
+    grid-row: 2;
+
+    background: #626262 !important;
 }
 
 
 /* ALTITUDE */
 
 .gps-altitude {
-    grid-column: span 2;
-    grid-row: span 1;
+    grid-column: 4 / 6;
+    grid-row: 3;
+
+    background: #505050 !important;
 }
 
 
 /* SPEED */
 
 .gps-speed {
-    grid-column: span 2;
-    grid-row: span 1;
+    grid-column: 4;
+    grid-row: 4;
+
+    background: #707070 !important;
 }
 
 
 /* HEADING */
 
 .gps-heading {
-    grid-column: span 2;
-    grid-row: span 1;
+    grid-column: 5;
+    grid-row: 4;
+
+    background: #3d3d3d !important;
 }
 
 
 /* VALUES */
 
 .gps-grid strong {
-    color: #dedede;
-
+    color: #ffffff;
     font-size: 12px;
     font-weight: 600;
-
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 
-
-/* DIFFERENT GRAY SHADES */
-
-.gps-coordinates {
-    background: #ffffff12 !important;
-}
-
-.gps-accuracy {
-    background: #ffffff0d !important;
-}
-
-.gps-altitude {
-    background: #ffffff10 !important;
-}
-
-.gps-speed {
-    background: #ffffff16 !important;
-}
-
-.gps-heading {
-    background: #ffffff0a !important;
-}
