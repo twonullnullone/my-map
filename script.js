@@ -506,9 +506,14 @@ reloadPoints().then(() => {
 
 
 //copy
-/*
+
+
+
+
+
+
 console.log(activePoints); 
-document.querySelector(".modal-contents").addEventListener("click", async (e) => {
+document.querySelector(".modal-content").addEventListener("click", async (e) => {
 
     const rect = e.currentTarget.getBoundingClientRect();
 
@@ -529,7 +534,8 @@ document.querySelector(".modal-contents").addEventListener("click", async (e) =>
         console.error("Ошибка копирования:", error);
         showAlert("Не удалось скопировать");
     }
-});*/
+});
+/*
 document.querySelector(".modal-contents").addEventListener("click", async (e) => {
 
     const rect = e.currentTarget.getBoundingClientRect();
@@ -556,7 +562,7 @@ document.querySelector(".modal-contents").addEventListener("click", async (e) =>
         showAlert("Ошибка копирования");
     }
 });
-console.log(activePoints); 
+console.log(activePoints); */
 //copy
 
 
