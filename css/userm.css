@@ -29,246 +29,104 @@
     0% {
         transform: scale(0.7);
         opacity: 0.8;
-    }*/
+    }
 
 
 
-/* =====================================
+/* 
    USER MARKER
-===================================== */
+ */
 
+/* MAPLIBRE POPUP */
 
+.sergek-user-popup .maplibregl-popup-content {
+    padding: 7px !important;
 
-/*
-.maplibregl-popup.sergek-user-popup {
-    z-index: 9000 !important;
-    pointer-events: none !important;
+    background: rgba(35,35,35,0.94) !important;
+
+    border: 1px solid #ffffff20;
+    border-radius: 13px !important;
+
+    box-shadow: 0 5px 20px #0005 !important;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 }
 
-.maplibregl-popup.sergek-user-popup
-.maplibregl-popup-content {
-    padding: 0 !important;
-
-    background: transparent !important;
-
-    border: none !important;
-    border-radius: 0 !important;
-
-    box-shadow: none !important;
-}
-
-.maplibregl-popup.sergek-user-popup
-.maplibregl-popup-tip {
-    display: none !important;
-}
-
-*/
-/* =====================================
-   MAIN POPUP
-===================================== */
-
-.user-popup {
-    width: 230px;
-    box-sizing: border-box;
-
-    padding: 12px;
-
-    background: rgba(255,255,255,0.94);
-
-    backdrop-filter: blur(22px);
-
-
-    border: 1px solid rgba(255,255,255,0.13);
-    border-radius: 40px;
-
-    box-shadow:
-        0 8px 30px rgba(0,0,0,0.35),
-        inset 0 1px 0 rgba(255,255,255,0.06);
-
-    color: #fff;
-
-    font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
+.sergek-user-popup .maplibregl-popup-tip {
+    border-top-color: #353535;
 }
 
 
-/* =====================================
-   GRID
-===================================== */
+/* BUTTON CONTAINER */
 
-.user-popup .gps-grid {
-    display: grid !important;
-
-    grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: 24px 38px 38px 38px;
-
+.gps-buttons {
+    display: flex;
+    align-items: center;
     gap: 6px;
-
-    width: 100%;
 }
 
-.user-popup .gps-grid > div {
-    box-sizing: border-box !important;
 
-    min-width: 0;
-    min-height: 0;
+/* BUTTONS */
+
+.gps-btn {
+    width: 36px;
+    height: 36px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
+    padding: 0;
+
+    border: 1px solid #ffffff15;
     border-radius: 9px;
 
-    border: 1px solid rgba(255,255,255,0.10);
+    color: #fff;
+    font-size: 17px;
 
-    overflow: hidden;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
 }
 
 
-/* =====================================
-   GPS STATUS
-===================================== */
+/* GRAY SHADES */
 
-.user-popup .gps-status {
-    grid-column: 1 / -1 !important;
-    grid-row: 1 !important;
-
-    background: #555555 !important;
-
-    justify-content: flex-end;
-
-    padding: 0 8px;
+.gps-btn-coordinates {
+    background: #777777;
 }
-/*
-.user-popup .gps-dot {
-    width: 7px;
-    height: 7px;
 
-    flex-shrink: 0;
+.gps-btn-accuracy {
+    background: #626262;
+}
 
-    border-radius: 50%;
+.gps-btn-altitude {
+    background: #505050;
+}
 
-    background: #d0d0d0;
+.gps-btn-speed {
+    background: #414141;
+}
 
-    box-shadow: 0 0 7px rgba(255,255,255,0.4);
-}*/
-
-
-/* =====================================
-   COORDINATES
-===================================== */
-
-.user-popup .gps-coordinates {
-    grid-column: 1 / 4 !important;
-    grid-row: 2 / 5 !important;
-
-    flex-direction: column;
-    align-items: flex-start !important;
-    justify-content: center;
-
-    gap: 7px;
-
-    padding: 10px;
-
-    background: #484848 !important;
+.gps-btn-heading {
+    background: #303030;
 }
 
 
-/* =====================================
-   ACCURACY
-===================================== */
+/* HOVER */
 
-.user-popup .gps-accuracy {
-    grid-column: 4 / 6 !important;
-    grid-row: 2 !important;
+.gps-btn:hover {
+    filter: brightness(1.2);
+}
 
-    width: 100%;
-    height: 38px;
-
-    background: #686868 !important;
+.gps-btn:active {
+    transform: scale(0.92);
 }
 
 
-/* =====================================
-   ALTITUDE
-===================================== */
 
-.user-popup .gps-altitude {
-    grid-column: 4 / 6 !important;
-    grid-row: 3 !important;
-
-    width: 100%;
-    height: 38px;
-
-    background: #505050 !important;
-}
-
-
-/* =====================================
-   SPEED
-===================================== */
-
-.user-popup .gps-speed {
-    grid-column: 4 !important;
-    grid-row: 4 !important;
-
-    width: 100%;
-    height: 38px;
-
-    background: #777777 !important;
-}
-
-
-/* =====================================
-   HEADING
-===================================== */
-
-.user-popup .gps-heading {
-    grid-column: 5 !important;
-    grid-row: 4 !important;
-
-    width: 100%;
-    height: 38px;
-
-    background: #393939 !important;
-}
-
-
-/* =====================================
-   TEXT
-===================================== */
-
-.user-popup .gps-grid strong {
-    color: #f1f1f1;
-
-    font-size: 12px;
-    font-weight: 600;
-
-    white-space: nowrap;
-
-    font-variant-numeric: tabular-nums;
-}
-
-
-/* =====================================
-   HOVER
-===================================== */
-
-@media (hover: hover) {
-
-    .user-popup .gps-grid > div {
-        transition:
-            background 0.2s ease,
-            border-color 0.2s ease;
-    }
-
-    .user-popup .gps-grid > div:hover {
-        border-color: rgba(255,255,255,0.25);
-    }
-
-}
 
 
