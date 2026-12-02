@@ -470,7 +470,7 @@ if (!userMarker) {
         <div class="gps-popup">
 
             <div class="gps-popup-title">
-                Информация GPS
+                 GPS
             </div>
 
             <div class="gps-buttons">
@@ -479,6 +479,7 @@ if (!userMarker) {
                 <button class="gps-btn gps-btn-altitude"></button>
                 <button class="gps-btn gps-btn-speed"></button>
                 <button class="gps-btn gps-btn-heading"></button>
+                <button class="gps-btn gps-btn-new"></button>
             </div>
 
         </div>
@@ -492,7 +493,7 @@ if (!userMarker) {
     .setPopup(popup)
     .addTo(map);
 
-    popup.addTo(map);
+  /*  popup.addTo(map);*/
 
 } else {
 
