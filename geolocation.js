@@ -449,7 +449,7 @@ console.log(
 
 }*/
             // Создание маркера и Popup
-
+/*
 if (!userMarker) {
 
     const el = document.createElement("div");
@@ -493,7 +493,7 @@ if (!userMarker) {
     .setPopup(popup)
     .addTo(map);
 
-  /*  popup.addTo(map);*/
+  //  popup.addTo(map);
 
 const speedBtn = popup.getElement()
     .querySelector(".gps-btn-speed");
@@ -511,6 +511,75 @@ speedBtn.onclick = () => {
 
     console.log("Speedometer:", speedometer.classList.contains("active"));
 };
+
+} else {
+
+    userMarker.setLngLat(coords);
+
+}*/
+            if (!userMarker) {
+
+    const el = document.createElement("div");
+    el.className = "user-marker";
+
+    const popup = new maplibregl.Popup({
+        closeButton: false,
+        closeOnClick: true,
+        closeOnMove: false,
+        anchor: "bottom",
+        offset: 25,
+        className: "sergek-user-popup",
+        focusAfterOpen: false,
+        maxWidth: "none"
+    });
+
+    popup.setHTML(`
+        <div class="gps-popup">
+
+            <div class="gps-popup-title">
+                GPS
+            </div>
+
+            <div class="gps-buttons">
+                <button class="gps-btn gps-btn-coordinates"></button>
+                <button class="gps-btn gps-btn-accuracy"></button>
+                <button class="gps-btn gps-btn-altitude"></button>
+                <button class="gps-btn gps-btn-speed"></button>
+                <button class="gps-btn gps-btn-heading"></button>
+                <button class="gps-btn gps-btn-new"></button>
+            </div>
+
+        </div>
+    `);
+
+    userMarker = new maplibregl.Marker({
+        element: el,
+        anchor: "center"
+    })
+    .setLngLat(coords)
+    .setPopup(popup)
+    .addTo(map);
+
+    // Обработчик открытия Popup
+    popup.on("open", () => {
+
+        const speedBtn = popup.getElement()
+            .querySelector(".gps-btn-speed");
+
+        speedBtn.onclick = () => {
+
+            const speedometer = document.getElementById("speedometer");
+
+            if (!speedometer) {
+                console.error("Speedometer не найден!");
+                return;
+            }
+
+            speedometer.classList.toggle("active");
+
+        };
+
+    });
 
 } else {
 
