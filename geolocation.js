@@ -522,6 +522,17 @@ speedBtn.onclick = () => {
     const el = document.createElement("div");
     el.className = "user-marker";
 
+// radar
+                
+el.innerHTML = `
+    <div class="direction-ring">
+        <div class="direction-ball"></div>
+    </div>
+`;
+
+previousHeadingCoords = coords;
+// radar 
+                
     const popup = new maplibregl.Popup({
         closeButton: false,
         closeOnClick: true,
@@ -585,6 +596,34 @@ speedBtn.onclick = () => {
 
     userMarker.setLngLat(coords);
 
+    //radar
+
+if (previousHeadingCoords) {
+
+    const distance = turf.distance(
+        turf.point(previousHeadingCoords),
+        turf.point(coords),
+        { units: "meters" }
+    );
+
+    // Игнорируем GPS-дрожание
+    if (distance > 3) {
+
+        const bearing = calculateBearing(
+            previousHeadingCoords,
+            coords
+        );
+
+        userMarker.getElement().style.setProperty(
+            "--heading",
+            `${bearing}deg`
+        );
+
+        previousHeadingCoords = coords;
+    }
+}
+  //radar
+
 }
             // Обновление целевой позиции
             if (
@@ -605,6 +644,7 @@ speedBtn.onclick = () => {
             }
 
             console.log("GPS:", coords);
+            
         },
 
         (err) => {
@@ -625,8 +665,30 @@ speedBtn.onclick = () => {
 }
 // GPS//
 
+//radar
+let previousHeadingCoords = null;
 
+function calculateBearing(start, end) {
 
+    const toRad = deg => deg * Math.PI / 180;
+
+    const lat1 = toRad(start[1]);
+    const lat2 = toRad(end[1]);
+
+    const dLon = toRad(end[0] - start[0]);
+
+    const y = Math.sin(dLon) * Math.cos(lat2);
+
+    const x =
+        Math.cos(lat1) * Math.sin(lat2) -
+        Math.sin(lat1) * Math.cos(lat2) *
+        Math.cos(dLon);
+
+    return (
+        Math.atan2(y, x) * 180 / Math.PI + 360
+    ) % 360;
+}
+//radar
 
 
 // СООБЩЕНИЕ ВКЛЮЧИТЕ GPS
