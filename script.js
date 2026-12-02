@@ -505,6 +505,34 @@ reloadPoints().then(() => {
 });
 
 
+//copy
+
+document.querySelector(".modal-contents").addEventListener("click", async (e) => {
+
+    const rect = e.currentTarget.getBoundingClientRect();
+
+    // Область кнопки ::after
+    if (
+        e.clientX < rect.right - 190 ||
+        e.clientY > rect.top + 45
+    ) return;
+
+    const coordinates = activePoints.map(point =>
+        `${point.name}: ${point.lat}, ${point.lon}`
+    ).join("\n");
+
+    try {
+        await navigator.clipboard.writeText(coordinates);
+        showAlert(`Скопировано точек: ${activePoints.length}`);
+    } catch (error) {
+        console.error("Ошибка копирования:", error);
+        showAlert("Не удалось скопировать");
+    }
+});
+
+//copy
+
+
 
 
 const themeOpen = document.getElementById("mapStyle");
