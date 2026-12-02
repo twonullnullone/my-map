@@ -452,11 +452,9 @@ console.log(
 
 if (!userMarker) {
 
-    // Создаём маркер
     const el = document.createElement("div");
     el.className = "user-marker";
 
-    // Создаём содержимое Popup
     const popupContent = document.createElement("div");
     popupContent.className = "user-popup";
 
@@ -465,39 +463,32 @@ if (!userMarker) {
 
             <div class="gps-status">
                 <span class="gps-dot"></span>
-                <span>GPS ACTIVE</span>
             </div>
 
             <div class="gps-coordinates">
-                <span>КООРДИНАТЫ</span>
                 <strong class="gps-lat">--</strong>
                 <strong class="gps-lng">--</strong>
             </div>
 
             <div class="gps-accuracy">
-                <span>ТОЧНОСТЬ</span>
                 <strong class="gps-accuracy-value">-- м</strong>
             </div>
 
             <div class="gps-altitude">
-                <span>ВЫСОТА</span>
                 <strong class="gps-altitude-value">-- м</strong>
             </div>
 
             <div class="gps-speed">
-                <span>СКОРОСТЬ</span>
-                <strong class="gps-speed-value">0 км/ч</strong>
+                <strong class="gps-speed-value">0</strong>
             </div>
 
             <div class="gps-heading">
-                <span>НАПРАВЛЕНИЕ</span>
                 <strong class="gps-heading-value">--</strong>
             </div>
 
         </div>
     `;
 
-    // Настройки Popup
     const popup = new maplibregl.Popup({
         closeButton: false,
         closeOnClick: false,
@@ -507,7 +498,6 @@ if (!userMarker) {
     })
     .setDOMContent(popupContent);
 
-    // Создаём маркер
     userMarker = new maplibregl.Marker({
         element: el,
         anchor: "center"
@@ -516,12 +506,10 @@ if (!userMarker) {
     .setPopup(popup)
     .addTo(map);
 
-    // Показываем Popup сразу
     popup.addTo(map);
 
 } else {
 
-    // Обновляем положение маркера
     userMarker.setLngLat(coords);
 
 }
