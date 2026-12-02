@@ -495,11 +495,12 @@ if (!userMarker) {
 
   /*  popup.addTo(map);*/
 
-
-const speedBtn = popup.getElement().querySelector(".gps-btn-speed");
+const speedBtn = popup.getElement()
+    .querySelector(".gps-btn-speed");
 
 speedBtn.addEventListener("click", () => {
-    document.querySelector(".speed-scale")?.classList.toggle("active");
+    document.getElementById("speedometer")
+        .classList.toggle("active");
 });
 
 } else {
