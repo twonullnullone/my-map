@@ -620,6 +620,7 @@ previousHeadingCoords = coords;
 
     });
                 //radar
+                /*
 const gpsBtn = popup.getElement()
     .querySelector(".gps-btn");
 
@@ -627,7 +628,21 @@ gpsBtn.onclick = () => {
     const marker = userMarker.getElement();
 
     marker.classList.toggle("direction-off");
-};
+};*/
+                popup.on("open", () => {
+
+    const gpsBtn = popup.getElement()
+        .querySelector(".gps-btn");
+
+    gpsBtn.onclick = () => {
+
+        const marker = userMarker.getElement();
+
+        marker.classList.toggle("direction-off");
+
+    };
+
+});
 
                 //radar
 
