@@ -429,6 +429,7 @@ console.log(
 
            
             // Создание маркера
+            /*
             if (!userMarker) {
 
     const el = document.createElement("div");
@@ -441,6 +442,78 @@ console.log(
     })
     .setLngLat(coords)
     .addTo(map);
+
+} else {
+
+    userMarker.setLngLat(coords);
+
+}*/
+            // Создание маркера и Popup
+if (!userMarker) {
+
+    const el = document.createElement("div");
+    el.className = "user-marker";
+
+    // Создаём Popup
+    const popupContent = document.createElement("div");
+    popupContent.className = "user-popup";
+
+    popupContent.innerHTML = `
+        <div class="parent">
+
+            <div class="div1">
+                <span class="gps-dot"></span>
+                <span>GPS ACTIVE</span>
+            </div>
+
+            <div class="div2">
+                <span>КООРДИНАТЫ</span>
+                <strong class="gps-lat">--</strong>
+                <strong class="gps-lng">--</strong>
+            </div>
+
+            <div class="div3">
+                <span>ТОЧНОСТЬ</span>
+                <strong class="gps-accuracy">-- м</strong>
+            </div>
+
+            <div class="div4">
+                <span>ВЫСОТА</span>
+                <strong class="gps-altitude">-- м</strong>
+            </div>
+
+            <div class="div5">
+                <span>СКОРОСТЬ</span>
+                <strong class="gps-speed">0 км/ч</strong>
+            </div>
+
+            <div class="div6">
+                <span>НАПРАВЛЕНИЕ</span>
+                <strong class="gps-heading">--</strong>
+            </div>
+
+        </div>
+    `;
+
+    const popup = new maplibregl.Popup({
+        closeButton: false,
+        closeOnClick: false,
+        anchor: "bottom",
+        offset: 25,
+        className: "sergek-user-popup"
+    })
+    .setDOMContent(popupContent);
+
+    userMarker = new maplibregl.Marker({
+        element: el,
+        anchor: "center"
+    })
+    .setLngLat(coords)
+    .setPopup(popup)
+    .addTo(map);
+
+    // Сразу показываем Popup
+    popup.addTo(map);
 
 } else {
 
