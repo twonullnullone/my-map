@@ -675,6 +675,9 @@ document.querySelectorAll('input[name="sergek-theme"]').forEach(input => {
     });
 });
 
+
+
+/*
 function createPointMarker(point, map) {
 
     const isBuilding = /\bbuilding\b/i.test(
@@ -808,5 +811,5 @@ function createPointMarker(point, map) {
 activePoints.forEach(point => {
     createPointMarker(point, map);
 });
-
+*/
 
