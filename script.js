@@ -675,3 +675,137 @@ document.querySelectorAll('input[name="sergek-theme"]').forEach(input => {
     });
 });
 
+function createPointMarker(point, map) {
+
+    const isBuilding = /\bbuilding\b/i.test(
+        point.description || ""
+    );
+
+    // Обычный маркер
+    if (!isBuilding) {
+        return new maplibregl.Marker()
+            .setLngLat([point.lon, point.lat])
+            .addTo(map);
+    }
+
+    // Создаём элемент
+    const element = document.createElement("div");
+
+    element.style.cssText = `
+        all: initial;
+        display: block;
+        width: 58px;
+        height: 58px;
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        cursor: pointer;
+        overflow: visible;
+    `;
+
+    const svgNS = "http://www.w3.org/2000/svg";
+
+    const svg = document.createElementNS(svgNS, "svg");
+
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("width", "58");
+    svg.setAttribute("height", "58");
+
+    svg.style.cssText = `
+        display: block;
+        overflow: visible;
+    `;
+
+    svg.innerHTML = `
+        <defs>
+
+            <linearGradient id="crystal-${point.name}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e8ffff"/>
+                <stop offset="35%" stop-color="#64dcff"/>
+                <stop offset="70%" stop-color="#4778ed"/>
+                <stop offset="100%" stop-color="#b58aff"/>
+            </linearGradient>
+
+            <filter id="glow-${point.name}" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="5"/>
+            </filter>
+
+        </defs>
+
+        <!-- Свечение -->
+        <polygon
+            points="50,3 88,25 97,65 50,97 3,65 12,25"
+            fill="#55caff"
+            opacity="0.8"
+            filter="url(#glow-${point.name})"
+        />
+
+        <!-- Основной кристалл -->
+        <polygon
+            points="50,3 88,25 97,65 50,97 3,65 12,25"
+            fill="url(#crystal-${point.name})"
+            stroke="#e4faff"
+            stroke-width="2"
+        />
+
+        <!-- Грани -->
+        <path
+            d="
+                M12 25 L50 48 L88 25
+                M3 65 L50 48 L97 65
+                M50 48 L50 97
+            "
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="1.5"
+            opacity="0.7"
+        />
+
+        <!-- Блики -->
+        <path
+            d="M12 25 L50 3 L50 48 Z"
+            fill="#ffffff"
+            opacity="0.3"
+        />
+
+        <path
+            d="M88 25 L50 3 L50 48 Z"
+            fill="#ffffff"
+            opacity="0.15"
+        />
+
+        <!-- Текст -->
+        <text
+            x="50"
+            y="55"
+            text-anchor="middle"
+            dominant-baseline="middle"
+            font-size="17"
+            font-weight="bold"
+            font-family="Arial, sans-serif"
+            fill="#ffffff"
+            stroke="#315a9b"
+            stroke-width="0.5"
+            paint-order="stroke"
+        >${point.name}</text>
+    `;
+
+    element.appendChild(svg);
+
+    // MapLibre marker
+    const marker = new maplibregl.Marker({
+        element: element,
+        anchor: "center"
+    })
+    .setLngLat([point.lon, point.lat])
+    .addTo(map);
+
+    return marker;
+}
+activePoints.forEach(point => {
+    createPointMarker(point, map);
+});
+
+
