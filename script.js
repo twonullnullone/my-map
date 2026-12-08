@@ -703,6 +703,7 @@ function createPointMarker(point, map) {
         box-shadow: none;
         cursor: pointer;
         overflow: visible;
+        zIndex: 4000;
     `;
 
     const svgNS = "http://www.w3.org/2000/svg";
