@@ -24,39 +24,42 @@ const hexColors = [
 ];
 
 /* Loading points.js */
-/*
-function loadPointsAsync() {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "points.js";
-    script.onload = () =>
-      typeof points !== "undefined"
-        ? resolve(points)
-        : reject("points not defined");
-    script.onerror = () => reject("Failed to load points.js");
-    document.head.appendChild(script);
-  });
-}*/
+const SUPABASE_URL = "https://jnrtxexsnpmmnvjaexyx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_RBWmPMHOV21G7e8KXzNTog_5h04i1xU";
+
+
+const supabaseq = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
 async function loadPointsAsync() {
     try {
-        const url = `coords.json?v=${Date.now()}`;
+        const COORDS_URL = "https://jnrtxexsnpmmnvjaexyx.supabase.co/storage/v1/object/sign/coMap/coords.json?token=eyJraWQiOiIxM2ExOGM2Ny1lZDQzLTQ3MDUtOWI5ZS03ZDE5YjA5OWY0YjUiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJjb01hcC9jb29yZHMuanNvbiIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTY5MjM5OTUsImV4cCI6MTgyODQ1OTk5NX0.BieAQoc8Y8HKBe_-q6SykDFQoTyTgIUU79VgpsycfiXjPszg9CPiLRwmiuBq9J9WmVzDplS9G-99JN67rGar3w";
 
-        const response = await fetch(url, {
-            cache: "no-store"
+        const response = await fetch(COORDS_URL, {
+            headers: {
+                Authorization: `Bearer ${SUPABASE_KEY}`,
+                apikey: SUPABASE_KEY
+            }
         });
 
         if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
+            throw new Error(`HTTP Error: ${response.status}`);
         }
 
-        return await response.json();
+        const coords = await response.json();
 
-    } catch (err) {
-        console.error("Ошибка загрузки координат:", err);
-        throw err;
+        console.log("Координаты загружены:", coords);
+
+        return coords;
+
+    } catch (error) {
+        console.error("Ошибка загрузки координат:", error);
+        return [];
     }
 }
+
 /* Loading points.js*/
 
 /* Инициализация MapLibre */
