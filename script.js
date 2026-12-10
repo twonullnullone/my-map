@@ -50,7 +50,7 @@ async function loadPointsAsync() {
 
         const coords = await response.json();
 
-        console.log("Координаты загружены:", coords);
+        
 
         return coords;
 
