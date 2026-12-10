@@ -23,7 +23,7 @@ const hexColors = [
   "#d54e26", // 9 маршрут
 ];
 
-/* Loading points.js */
+/* Loading.js */
 const SUPABASE_URL = "https://jnrtxexsnpmmnvjaexyx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_RBWmPMHOV21G7e8KXzNTog_5h04i1xU";
 
@@ -59,8 +59,7 @@ async function loadPointsAsync() {
         return [];
     }
 }
-
-/* Loading points.js*/
+/* Loading.js*/
 
 /* Инициализация MapLibre */
 const map = new maplibregl.Map({
