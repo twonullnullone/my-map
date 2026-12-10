@@ -141,7 +141,7 @@ function renderMarkers() {
 
     const popup = new maplibregl.Popup({
       offset: 25,
-      closeButton: true,
+      closeButton: false,
       closeOnClick: true
     }).setHTML(popupHTML);
 /////////////////////////////////////
