@@ -1,0 +1,529 @@
+html {
+    min-height: 100%;
+    background: #080808;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.auth-page {
+    display: flex;
+}
+
+#map {
+    display: none;
+    width: 100%;
+    height: 100dvh;
+}
+
+body.authenticated #map {
+    display: block;
+}
+
+body.authenticated .auth-page {
+    display: none;
+}
+
+body {
+    min-height: 100dvh;
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    background: #080808;
+
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ========================================
+   AUTH PAGE
+======================================== */
+
+.auth-page {
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    padding: 25px 18px;
+
+    position: relative;
+    z-index: 1000000;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(70, 70, 70, 0.13),
+            transparent 65%
+        ),
+        #080808;
+}
+
+/* ========================================
+   AUTH CARD
+======================================== */
+
+.auth-card {
+    width: 100%;
+    max-width: 410px;
+
+    padding: 35px 28px;
+
+    /*background: rgba(22, 22, 22, 0.24);*/
+
+    border-radius: 50px;
+
+    /* box-shadow:
+        0 20px 70px rgb(37 37 37 / 50%),
+        inset 0 1px 0 rgb(117 117 117 / 57%);*/
+    /* box-shadow: 5px 13px 20px 2px rgb(37 37 37 / 32%), inset 1px 1px 0px rgb(117 117 117 / 57%);*/
+}
+
+/* ========================================
+   LOGO
+======================================== */
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 13px;
+
+    width: 55px;
+    height: 55px;
+
+    border: none;
+    /*background-color: white;*/
+    border-radius: 10px;
+    background-image: url("../src/icon.png");
+    background-size: 45px 45px; /* <-- конкретный размер */
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+}
+/*
+
+.logo-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 13px;
+
+    border-radius: 17px;
+
+    background: #ffffff;
+    color: #080808;
+
+    font-size: 29px;
+    font-weight: 800;
+}*/
+
+.auth-logo h1 {
+    font-size: 21px;
+    letter-spacing: 5px;
+    font-weight: 750;
+    color: #ffffff;
+
+    padding: 0;
+    margin: 0;
+}
+
+.auth-logo p {
+    margin: 0;
+    padding: 0;
+
+    font-size: 12px;
+    color: #777777;
+}
+
+/* ========================================
+   AUTH SECTION
+======================================== */
+
+.auth-section h2 {
+    font-size: 25px;
+    font-weight: 650;
+    letter-spacing: -0.5px;
+    margin: 0;
+    padding: 0;
+
+    text-align: center;
+    color: rgb(255, 255, 240);
+}
+
+.auth-description {
+    margin-top: 10px;
+    margin-bottom: 28px;
+
+    color: #858585;
+    font-size: 13px;
+    line-height: 1.6;
+
+    text-align: center;
+
+    margin: 0;
+    padding: 0;
+}
+
+.auth-section label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    font-size: 13px;
+    color: #c5c5c5;
+
+    text-align: center;
+    margin: 0 auto;
+}
+
+/* ========================================
+   INPUTS
+======================================== */
+
+.auth-section input {
+    display: block;
+
+    width: 92%;
+    height: 51px;
+
+    margin: 4%;
+
+    color: #ffffff;
+    background: #101010;
+
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 0 5px 0 #222222;
+
+    border-radius: 100px;
+
+    outline: none;
+
+    font-size: 16px;
+
+    padding-left: 30px;
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.auth-section input::placeholder {
+    color: #555555;
+}
+
+.auth-section input:focus {
+    border-color: #888888;
+    background: #141414;
+
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
+}
+
+.auth-section input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   PASSWORD WRAPPER
+======================================== */
+
+.auth-section form > div:has([data-toggle-password]) {
+    position: relative;
+    width: 100%;
+}
+
+.auth-section form > div:has([data-toggle-password]) input {
+    padding-right: 0px;
+}
+
+/* ========================================
+   SHOW / HIDE PASSWORD
+======================================== */
+
+[data-toggle-password] {
+    position: absolute;
+
+    top: 0;
+    right: 25px;
+
+    height: 51px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 5px;
+
+    color: #888888;
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+[data-toggle-password]:hover {
+    color: #ffffff;
+}
+
+[data-toggle-password]:active {
+    color: #cccccc;
+}
+
+/* ========================================
+   AUTH OPTIONS
+======================================== */
+
+.auth-options {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: -10px;
+    margin-bottom: 23px;
+}
+
+.text-button,
+.back-button {
+    padding: 20px;
+
+    color: #aaaaaa;
+    background: none;
+
+    border: none;
+    cursor: pointer;
+
+    font-size: 12px;
+
+    display: block;
+    margin: 0 auto;
+    text-align: center;
+
+    transition: color 0.2s ease;
+}
+
+.text-button:hover,
+.back-button:hover {
+    color: #ffffff;
+}
+
+/* ========================================
+   SUBMIT BUTTON
+======================================== */
+
+.auth-submit,
+.auth-section button[type="submit"] {
+    width: 92%;
+    min-height: 51px;
+
+    margin: 4%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 18px;
+
+    background: #ffffff;
+    color: #080808;
+
+    border: none;
+    border-radius: 100px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.auth-submit:hover,
+.auth-section button[type="submit"]:hover {
+    background: #dddddd;
+}
+
+.auth-submit:active,
+.auth-section button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+.auth-submit:disabled,
+.auth-section button[type="submit"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   MESSAGE
+======================================== */
+
+.auth-message,
+.auth-section form > p[name="message"] {
+    display: none;
+
+    margin-top: 17px;
+    margin-bottom: 15px;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.auth-message.success,
+.auth-section form > p[name="message"].success {
+    display: block;
+
+    color: #9de5b1;
+    background: rgba(46, 160, 85, 0.12);
+
+    border: 1px solid rgba(46, 160, 85, 0.2);
+}
+
+.auth-message.error,
+.auth-section form > p[name="message"].error {
+    display: block;
+
+    color: #ff9999;
+    background: rgba(220, 50, 50, 0.1);
+
+    border: 1px solid rgba(220, 50, 50, 0.2);
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.auth-footer {
+    margin-top: 28px;
+
+    text-align: center;
+
+    font-size: 12px;
+    color: #777777;
+}
+
+.auth-footer a {
+    margin-left: 4px;
+
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.back-button {
+    margin-bottom: 25px;
+    font-size: 13px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.auth-bottom {
+    margin-top: 25px;
+
+    color: #555555;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* ========================================
+   AUTOFILL
+======================================== */
+
+.auth-section input:-webkit-autofill,
+.auth-section input:-webkit-autofill:hover,
+.auth-section input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+
+    -webkit-box-shadow: 0 0 0 1000px #101010 inset;
+
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+/* ========================================
+   IPHONE / SMALL SCREENS
+======================================== */
+
+@media (max-width: 480px) {
+    .auth-page {
+        padding: 18px;
+    }
+
+    .auth-card {
+        padding: 30px 0px;
+        border-radius: 50px;
+    }
+
+    .auth-logo {
+        margin-bottom: 32px;
+    }
+
+    .auth-section h2 {
+        font-size: 23px;
+    }
+}
+
+/* ========================================
+   LANDSCAPE
+======================================== */
+
+@media (max-height: 650px) and (orientation: landscape) {
+    .auth-page {
+        justify-content: flex-start;
+    }
+
+    .auth-card {
+        margin: 10px auto;
+    }
+
+    .auth-logo {
+        margin-bottom: 22px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

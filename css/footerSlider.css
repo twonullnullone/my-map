@@ -1,0 +1,76 @@
+#bottomSlider {
+    position: fixed;
+
+    left: 50%;
+    bottom: 23px;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 300px;
+    height: 110px;
+
+    z-index: 2000;
+
+    touch-action: pan-y;
+}
+
+/* Общий стиль слайдов */
+
+#bottomSlider .slide {
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+
+    visibility: hidden;
+
+    transform: translateX(100%);
+
+    pointer-events: none;
+
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease,
+        visibility 0.45s;
+}
+
+/* Активный экран */
+
+#bottomSlider .slide.active {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateX(0);
+
+    pointer-events: auto;
+}
+
+#bottomSlider .slide.prev {
+    transform: translateX(-900%);
+}
+
+#bottomSlider .slide.next {
+    transform: translateX(900%);
+}
+
+#controlPanel,
+#panel3 {
+    bottom: 0;
+
+    width: 100%;
+    max-width: 300px;
+}
+
+#controlPanel .panel-content,
+#panel3 .panel-content {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+#controlPanel.active .glass-radio-group {
+    transform: translateY(0);
+}

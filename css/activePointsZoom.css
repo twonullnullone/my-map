@@ -1,0 +1,47 @@
+.copyLine {
+    position: absolute;
+    top: -70px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1;
+    color: rgb(0 0 0);
+    background: rgb(255 255 255 / 50%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 10px;
+}
+
+.modal-close-button {
+    margin: 16px 16px 22px 16px;
+    padding: 13px 20px;
+
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+
+    background: black;
+
+    border: none;
+    border-radius: 13px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.modal-close-button:active {
+    transform: scale(0.97);
+}
+
+.modal-close-button:focus {
+    outline: none;
+}

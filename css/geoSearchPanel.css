@@ -1,0 +1,243 @@
+#searchModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    z-index: 99999;
+
+    background: rgba(0, 0, 0, 0);
+    transition:  0.5s;
+}
+
+#searchModal.active {
+    background: rgba(0, 0, 0, 0.45);
+    transition:  0.5s;
+}
+/*
+.modal-contents {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 96%;
+    height: 80%;
+
+    box-sizing: border-box;
+
+    background: #353535;
+    border-radius: 50px 50px 0 0;
+
+    overflow: hidden;
+    text-align: center;
+    z-index: 100000;
+margin: 2% 2% -1% 2%;
+    margin: 0 auto;
+    left: 0;
+    bottom: 0;
+
+    max-width: 600px;
+
+
+
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.12);
+
+
+    transform: translateY(100%);
+    visibility: hidden;
+
+    transition: 0.5s;
+}
+
+.modal-contents.active {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform 0.5s;
+}*/
+.modal-contents {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+
+    width: 96%;
+    max-width: 600px;
+    height: 80%;
+
+    box-sizing: border-box;
+    background: #353535;
+    border-radius: 50px 50px 0 0;
+
+    overflow: hidden;
+    text-align: center;
+    z-index: 100000;
+
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.12);
+
+    transform: translate(-50%, 100%);
+    visibility: hidden;
+
+    transition: transform 0.5s ease, visibility 0.5s;
+}
+.modal-contents.active {
+    transform: translate(-50%, 0);
+    visibility: visible;
+}
+
+h3.mex.group::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 5px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.38);
+    z-index: 10;
+}
+
+#searchText {
+    display: block;
+
+    width: 97%;
+    height: 70%;
+
+    margin: 0 auto;
+    padding: 18px;
+
+    box-sizing: border-box;
+
+    border: none;
+    outline: none;
+    resize: none;
+
+    font-size: 16px;
+    font-family: inherit;
+    line-height: 1.5;
+
+    color: #fff;
+    background: #353535;
+
+    border-radius: 12px;
+}
+
+#searchText::placeholder {
+    color: #9299a1;
+}
+
+.modal-buttons {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    padding: 12px 16px;
+
+    box-sizing: border-box;
+    gap: 12px;
+    position: absolute;
+    bottom: 0px;
+    margin-bottom: 30px;
+}
+
+.modal-buttons button {
+    flex: 1;
+
+    height: 50px;
+
+    border: none;
+    outline: none;
+
+    cursor: pointer;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+
+    transition:
+        background 0.25s,
+        transform 0.2s;
+}
+
+textarea#searchText::placeholder {
+    color: #ffffffed;
+}
+
+span.text {
+    color: #ffffff;
+}
+
+#okBtn {
+    background: #000;
+    color: #ffffff;
+
+    border-radius: 15px 30px 30px 15px;
+}
+
+#cancelBtn {
+    background: #e1e5e9;
+    color: #000;
+
+    border-radius: 30px 15px 15px 30px;
+}
+
+#okBtn span,
+#cancelBtn span {
+    display: inline-block;
+    position: relative;
+
+    transition: 0.35s;
+}
+
+#okBtn span::after {
+    content: "✓";
+
+    position: absolute;
+    top: 0;
+    right: -25px;
+
+    opacity: 0;
+    transition: 0.35s;
+}
+
+#cancelBtn span::after {
+    content: "✕";
+
+    position: absolute;
+    top: 0;
+    right: -25px;
+
+    opacity: 0;
+    transition: 0.35s;
+}
+
+#okBtn:hover span,
+#cancelBtn:hover span {
+    padding-right: 25px;
+}
+
+#okBtn:hover span::after,
+#cancelBtn:hover span::after {
+    opacity: 1;
+    right: 0;
+}
+
+#okBtn:active {
+    background: #465361;
+    transform: scale(0.98);
+}
+
+#cancelBtn:active {
+    background: #d3d9df;
+    transform: scale(0.98);
+}
+
+@media (hover: none) {
+    #okBtn:hover span,
+    #cancelBtn:hover span {
+        padding-right: 0;
+    }
+
+    #okBtn:hover span::after,
+    #cancelBtn:hover span::after {
+        opacity: 0;
+    }
+}
