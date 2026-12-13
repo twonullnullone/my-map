@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#080808" />
+
+        <title>COMAP — Регистрация</title>
+
+        <link rel="stylesheet" href="css/auth.css" />
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+        <script src="bridge.js" defer></script>
+        <script src="register.js" defer></script>
+    </head>
+
+    <body>
+        <main class="auth-page">
+            <div class="auth-card">
+                <!-- LOGO -->
+                <header class="auth-logo">
+                    <div class="logo-icon"></div>
+                    <h1>COMAP</h1>
+                    <p>Система управления картой</p>
+                </header>
+
+                <!-- REGISTRATION -->
+                <section class="auth-section">
+                    <h2>CREATE ACCOUNT</h2>
+
+                    <p class="auth-description">
+                        Зарегистрируйтесь для доступа к COMAP
+                    </p>
+
+                    <form data-register-form>
+                        <input
+                            type="text"
+                            name="username"
+                            placeholder="Имя пользователя"
+                            required
+                        />
+
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Email"
+                            required
+                        />
+
+                        <div>
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                name="password"
+                                placeholder="Пароль"
+                                required
+                            />
+                            <button
+                                type="button"
+                                data-toggle-password="#registerPassword"
+                            >
+                                Показать
+                            </button>
+                        </div>
+
+                        <div>
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Повторите пароль"
+                                required
+                            />
+                            <button
+                                type="button"
+                                data-toggle-password="#confirmPassword"
+                            >
+                                Показать
+                            </button>
+                        </div>
+
+                        <p name="message"></p>
+
+                        <button type="submit">Зарегистрироваться</button>
+                    </form>
+
+                    <!-- verify-->
+
+                    <!-- verify-->
+                    <p class="auth-footer">
+                        Уже есть аккаунт?
+
+                        <a href="index.html"> Войти </a>
+                    </p>
+                </section>
+            </div>
+
+            <footer class="auth-bottom">COMAP © 2026</footer>
+        </main>
+    </body>
+</html>
