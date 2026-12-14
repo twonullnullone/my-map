@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+        />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta
+            name="apple-mobile-web-app-status-bar-style"
+            content="black-translucent"
+        />
+
+        <!-- Иконка для iPhone -->
+        <link rel="apple-touch-icon" href="src/loc.png" />
+
+        <!-- Название приложения -->
+        <meta name="apple-mobile-web-app-title" content="CoMap" />
+
+        <!-- Режим Web App -->
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta
+            name="apple-mobile-web-app-status-bar-style"
+            content="black-translucent"
+        />
+        <link rel="stylesheet" type="text/css" href="css/auth.css" />
+        <link rel="stylesheet" type="text/css" href="css/style.css" />
+        <link rel="stylesheet" type="text/css" href="css/footerSearch.css" />
+        <link rel="stylesheet" type="text/css" href="css/footerMain.css" />
+        <link rel="stylesheet" type="text/css" href="css/footerLayout.css" />
+        <link rel="stylesheet" type="text/css" href="css/footerSlider.css" />
+
+        <link rel="stylesheet" type="text/css" href="css/coordinatesList.css" />
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="css/activePointsZoom.css"
+        />
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="css/activeRoutePoints.css"
+        />
+        <link rel="stylesheet" type="text/css" href="css/geoSearchPanel.css" />
+        <link rel="stylesheet" type="text/css" href="css/windowsCommon.css" />
+        <link rel="stylesheet" type="text/css" href="css/customAlert.css" />
+         <link rel="stylesheet" type="text/css" href="css/jsonbase.css" />
+      
+        <link rel="stylesheet" type="text/css" href="css/speed.css" />
+ <link rel="stylesheet" type="text/css" href="css/userm.css" />
+        <link rel="stylesheet" href="mapstyle/maplibre-gl.css" />
+        <link rel="stylesheet" href="css/popup.css" />
+
+        <script src="mapstyle/maplibre-gl.js"></script>
+    </head>
+    <body>
+        <!-- From Uiverse.io by alexruix -->
+        <div class="containerLoader">
+            <div class="loader"></div>
+        </div>
+
+        <!-- Register -->
+        <main class="auth-page">
+            <div class="auth-card">
+                <!-- LOGO -->
+                <header class="auth-logo">
+                    <div class="logo-icon"></div>
+
+                    <h1>COMAP</h1>
+
+                    <p>Система управления картой</p>
+                </header>
+
+                <!-- LOGIN -->
+                <section id="loginForm" class="auth-section">
+                    <h2>WELCOME</h2>
+
+                    <p class="auth-description">Войдите в свой аккаунт</p>
+
+                    <form data-login-form>
+                        <!-- EMAIL -->
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Email"
+                            autocomplete="email"
+                            required
+                        />
+
+                        <!-- PASSWORD -->
+                        <div class="password-wrapper">
+                            <input
+                                id="loginPassword"
+                                type="password"
+                                name="password"
+                                placeholder="Пароль"
+                                autocomplete="current-password"
+                                required
+                            />
+
+                            <button
+                                type="button"
+                                data-toggle-password="#loginPassword"
+                            >
+                                Показать
+                            </button>
+                        </div>
+
+                        <!-- FORGOT PASSWORD -->
+                        <div class="auth-options">
+                            <button
+                                type="button"
+                                class="text-button"
+                                id="showRecover"
+                            >
+                                Забыли пароль?
+                            </button>
+                        </div>
+
+                        <!-- MESSAGE -->
+                        <p name="message" class="auth-message"></p>
+
+                        <!-- SUBMIT -->
+                        <button type="submit" class="auth-submit">Войти</button>
+                    </form>
+
+                    <p class="auth-footer">
+                        Нет аккаунта?
+
+                        <a href="register.html">Регистрация</a>
+                    </p>
+                </section>
+
+                <!-- PASSWORD RECOVERY -->
+                <section id="recoverForm" class="auth-section hidden">
+                    <button type="button" class="back-button" id="backToLogin">
+                        ← Назад
+                    </button>
+
+                    <h2>Восстановление</h2>
+
+                    <p class="auth-description">
+                        Укажите электронную почту, привязанную к аккаунту. Мы
+                        отправим ссылку для восстановления пароля.
+                    </p>
+
+                    <form id="resetEmailForm">
+                        <label for="recoverEmail"> Электронная почта </label>
+
+                        <input
+                            id="recoverEmail"
+                            name="email"
+                            type="email"
+                            placeholder="example@gmail.com"
+                            autocomplete="email"
+                            required
+                        />
+
+                        <button
+                            type="submit"
+                            class="auth-submit"
+                            id="recoverButton"
+                        >
+                            Отправить ссылку
+                        </button>
+
+                        <div
+                            id="recoverMessage"
+                            class="auth-message"
+                            role="status"
+                            aria-live="polite"
+                        ></div>
+                    </form>
+                </section>
+
+                <!-- NEW PASSWORD -->
+                <section id="newPasswordForm" class="auth-section hidden">
+                    <h2>Новый пароль</h2>
+
+                    <p class="auth-description">
+                        Придумайте новый пароль для своего аккаунта.
+                    </p>
+
+                    <form id="updatePasswordForm">
+                        <!-- NEW PASSWORD -->
+                        <label for="newPassword"> Новый пароль </label>
+
+                        <div class="password-wrapper">
+                            <input
+                                id="newPassword"
+                                name="new-password"
+                                type="password"
+                                placeholder="Минимум 8 символов"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            />
+
+                            <button
+                                type="button"
+                                data-toggle-password="#newPassword"
+                            >
+                                Показать
+                            </button>
+                        </div>
+
+                        <!-- CONFIRM PASSWORD -->
+                        <label for="confirmPassword"> Повторите пароль </label>
+
+                        <div class="password-wrapper">
+                            <input
+                                id="confirmPassword"
+                                name="confirm-password"
+                                type="password"
+                                placeholder="Повторите новый пароль"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            />
+
+                            <button
+                                type="button"
+                                data-toggle-password="#confirmPassword"
+                            >
+                                Показать
+                            </button>
+                        </div>
+
+                        <!-- SUBMIT -->
+                        <button
+                            type="submit"
+                            class="auth-submit"
+                            id="updatePasswordButton"
+                        >
+                            Сохранить пароль
+                        </button>
+
+                        <div
+                            id="passwordMessage"
+                            class="auth-message"
+                            role="status"
+                            aria-live="polite"
+                        ></div>
+                    </form>
+                </section>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="auth-bottom">COMAP © 2026</footer>
+        </main>
+        <!-- Register-->
+
+        <div id="map">
+            <div id="blurfon"></div>
+        </div>
+
+        <!-- speed -->
+        <div id="speedometer">
+            <div class="speed-scale">
+                <div class="speed-info">
+                    <span id="speedValue">0</span>
+                    <small>KM/H</small>
+                </div>
+            </div>
+        </div>
+        <!-- speed -->
+
+        <div id="customAlert">
+            <div class="alert-box">
+                <div class="alert-message" id="alertMessage"></div>
+                <button id="alertButton">OK</button>
+            </div>
+        </div>
+
+        <button class="ibutton">
+            Zerek
+            <span class="ibutton-span"> ─ Maps</span>
+        </button>
+
+        <div id="bottomSlider">
+            <!-- Первый экран -->
+            <div id="bottomBar" class="slide next">
+                <button id="jsonedit"></button>
+                <button id="cameraBtn"></button>
+                <button id="refreshLocationBtn"></button>
+                <button id="textScan"></button>
+
+                <label id="menuToggle">
+                    <input type="checkbox" />
+                    <svg viewBox="0 0 32 32">
+                        <path
+                            class="line line-top-bottom"
+                            d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"
+                        ></path>
+                        <path class="line" d="M7 16 27 16"></path>
+                    </svg>
+                </label>
+            </div>
+
+            <!-- Второй экран -->
+            <div id="controlPanel" class="slide next">
+                <div class="blur-background"></div>
+
+                <div class="panel-content">
+                    <div class="grid-buttons">
+                        <button id="routeBtn"></button>
+                        <button id="setLocationBtn"></button>
+                        <button id="project"></button>
+                        <button id="scanPoitns"></button>
+                        <button id="filterBtn"></button>
+                        <button id="mapStyle"></button>
+                    </div>
+
+                    <div class="glass-radio-group">
+                        <input
+                            type="radio"
+                            name="plan"
+                            id="glass-not"
+                            checked
+                        />
+                        <label for="glass-not">NOT</label>
+
+                        <input type="radio" name="plan" id="glass-p" />
+                        <label for="glass-p">P</label>
+
+                        <input type="radio" name="plan" id="glass-lu" />
+                        <label for="glass-lu">LU</label>
+
+                        <input type="radio" name="plan" id="glass-ovn" />
+                        <label for="glass-ovn">OVN</label>
+
+                        <input type="radio" name="plan" id="glass-all" />
+                        <label for="glass-all">ALL</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Третий экран -->
+            <div id="search-panel" class="slide next">
+                <div class="search-bar">
+                    <!-- Иконка поиска -->
+                    <svg class="search-icon-svg" viewBox="0 0 24 24">
+                        <path
+                            d="M10 2a8 8 0 015.292 13.708l5 5a1 1 0 01-1.414 1.414l-5-5A8 8 0 1110 2zm0 2a6 6 0 100 12 6 6 0 000-12z"
+                        />
+                    </svg>
+
+                    <!-- Поле ввода -->
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Поиск..."
+                        autocomplete="off"
+                    />
+
+                    <!-- Кнопка очистки -->
+                    <button id="clear-btn" class="clear-btn" title="Очистить">
+                        <svg class="clear-icon-svg" viewBox="0 0 24 24">
+                            <path
+                                d="M6 6l12 12M6 18L18 6"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+                    </button>
+                </div>
+
+                <ul id="suggestions"></ul>
+            </div>
+
+            <!-- Четвертый экран -->
+
+            <div id="sliderDots">
+                <button class="dot active" data-index="0"></button>
+                <button class="dot" data-index="1"></button>
+                <button class="dot" data-index="2"></button>
+            </div>
+        </div>
+
+        <div id="filterModal" class="modal">
+            <div class="modal-content">
+                <h3>Все координаты</h3>
+                <div class=".searchBar">
+                    <input
+                        type="text"
+                        id="filterSearch"
+                        placeholder="Поиск..."
+                    />
+                </div>
+                <div id="filterList" class="modal-list"></div>
+                <div class="modal-footer">
+                    <button id="resetFilterBtn" style="background: #c00">
+                        Сброс
+                    </button>
+                    <button onclick="closeModal('filterModal')">Закрыть</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CAMERA MODAL -->
+        <div id="cameraModal" class="modal">
+            <div class="modal-content">
+                <div class="copyLine">⧉</div>
+                <h3>Zoom</h3>
+                <div id="cameraList" class="modal-list"></div>
+                <button
+                    class="modal-close-button"
+                    onclick="closeModal('cameraModal')"
+                >
+                    Закрыть
+                </button>
+            </div>
+        </div>
+
+        <!-- ROUTE MODAL -->
+        <div id="routeModal" class="modal">
+            <div class="modal-content">
+                <h3>Построить маршрут</h3>
+                <div id="routeList" class="modal-list"></div>
+                <div class="modal-footer">
+                    <button id="buildRouteBtn">Построить</button>
+                    <button id="endRouteBtn">Завершить</button>
+                    <button onclick="closeModal('routeModal')">Закрыть</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="searchModal" class="modal">
+            <div class="modal-contents">
+                <h3 class="mex group">
+                    <span class="corner top">
+                        <span class="diamond"></span>
+                    </span>
+
+                    <span class="corner bottom">
+                        <span class="diamond"></span>
+                    </span>
+
+                    <span class="fill"></span>
+
+                    <span class="text">Text search</span>
+                </h3>
+
+                <textarea
+                    id="searchText"
+                    placeholder="Введите название объекта или скопируйте и вставьте все задания...."
+                ></textarea>
+
+                <div class="modal-buttons">
+                    <button id="cancelBtn">Отмена</button>
+                    <button id="okBtn">Поиск</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="sergek-theme-overlay"></div>
+
+        <div id="sergek-theme-sheet">
+            <!-- Полоска сверху -->
+            <div class="sergek-theme-handle"></div>
+
+            <!-- Кнопка закрытия -->
+            <button id="sergek-theme-close">×</button>
+
+            <!-- Прокручиваемое содержимое -->
+            <div id="sergek-theme-content">
+                <div class="sergek-theme-title">Стиль карты</div>
+
+                <div class="sergek-theme-list">
+                    <label
+                        ><input
+                            type="radio"
+                            name="sergek-theme"
+                            value="default"
+                            checked
+                        />
+                        Standard</label
+                    >
+                    <label
+                        ><input
+                            type="radio"
+                            name="sergek-theme"
+                            value="orange"
+                        />
+                        Orange</label
+                    >
+                    <label
+                        ><input type="radio" name="sergek-theme" value="blue" />
+                        Blue</label
+                    >
+                    <label
+                        ><input
+                            type="radio"
+                            name="sergek-theme"
+                            value="green"
+                        />
+                        Green</label
+                    >
+                    <label
+                        ><input
+                            type="radio"
+                            name="sergek-theme"
+                            value="white"
+                        />
+                        White</label
+                    >
+                    <label
+                        ><input type="radio" name="sergek-theme" value="dark" />
+                        Dark</label
+                    >
+                    <label
+                        ><input
+                            type="radio"
+                            name="sergek-theme"
+                            value="light"
+                        />
+                        Light</label
+                    >
+                    <label
+                        ><input type="radio" name="sergek-theme" value="gray" />
+                        Gray</label
+                    >
+                    <label
+                        ><input
+                            type="radio"
+                            name="sergek-theme"
+                            value="night"
+                        />
+                        Night</label
+                    >
+                    <label
+                        ><input
+                            type="radio"
+                            name="sergek-theme"
+                            value="pastel"
+                        />
+                        Pastel</label
+                    >
+                    <label
+                        ><input
+                            type="radio"
+                            name="sergek-theme"
+                            value="retro"
+                        />
+                        Retro</label
+                    >
+                    <label
+                        ><input
+                            type="radio"
+                            name="sergek-theme"
+                            value="terrain"
+                        />
+                        Terrain</label
+                    >
+                    <label
+                        ><input
+                            type="radio"
+                            name="sergek-theme"
+                            value="satellite"
+                        />
+                        Satellite</label
+                    >
+                    <label
+                        ><input
+                            type="radio"
+                            name="sergek-theme"
+                            value="minimal"
+                        />
+                        Minimal</label
+                    >
+                    <label
+                        ><input
+                            type="radio"
+                            name="sergek-theme"
+                            value="contrast"
+                        />
+                        Contrast</label
+                    >
+                </div>
+            </div>
+        </div>
+          <!-- Json editor -->
+<div id="json-editor-overlay">
+    <div id="json-editor-window">
+
+        <header class="json-editor-header">
+            <div>
+                <h2>COORDS EDITOR</h2>
+                <p>Supabase Storage / coords.json</p>
+            </div>
+
+            <button id="json-editor-close" type="button">
+                ✕
+            </button>
+        </header>
+
+        <div class="json-editor-content">
+
+            <div class="json-editor-status" id="json-editor-status">
+                Ожидание загрузки...
+            </div>
+
+            <textarea
+                id="json-editor-input"
+                spellcheck="false"
+                placeholder="Загрузка JSON..."
+            ></textarea>
+
+        </div>
+
+        <footer class="json-editor-footer">
+            <button id="json-editor-reload" type="button">
+                Обновить
+            </button>
+
+            <button id="json-editor-save" type="button">
+                Сохранить JSON
+            </button>
+        </footer>
+
+    </div>
+</div>
+        <!-- Json editor-->
+
+        <script>
+            function openModal(id) {
+                const modal = document.getElementById(id);
+                if (!modal) return;
+
+                modal.classList.add("active");
+            }
+
+            function closeModal(id) {
+                const modal = document.getElementById(id);
+                if (!modal) return;
+
+                modal.classList.remove("active");
+            }
+
+            const customAlert = document.getElementById("customAlert");
+            const alertMessage = document.getElementById("alertMessage");
+            const alertButton = document.getElementById("alertButton");
+
+            function showAlert(message) {
+                alertMessage.textContent = message;
+
+                customAlert.classList.add("active");
+            }
+
+            function closeAlert() {
+                customAlert.classList.remove("active");
+            }
+
+            alertButton.addEventListener("click", closeAlert);
+
+            // Закрытие при нажатии вне окна
+            customAlert.addEventListener("click", (e) => {
+                if (e.target === customAlert) {
+                    closeAlert();
+                }
+            });
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+        <script src="search.js"></script>
+        <script src="popup.js"></script>
+        <script src="category.js"></script>
+
+        <script src="route.js"></script>
+
+        <script src="bridge.js"></script>
+
+        <script src="auth.js"></script>
+<script src="json-editor.js" defer></script>
+        <script src="script.js"></script>
+        <!--<script src="verify.js" defer></script>-->
+        <script src="geolocation.js"></script>
+        <script src="scanner.js"></script>
+    </body>
+</html>
