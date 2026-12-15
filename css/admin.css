@@ -1,0 +1,403 @@
+#admin-panel {
+    position: fixed;
+    z-index: 9999;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 84%;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    transform: translateY(110%);
+    visibility: hidden;
+    /*
+        background: #414141;
+
+    border-radius: 50px 50px 0px 0px;
+*/
+    transition:
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.8s;
+}
+
+#admin-panel.active {
+    transform: translateY(0);
+    visibility: visible;
+}
+
+/* Верхняя шапка */
+.menu-profile {
+    position: relative;
+    flex-shrink: 0;
+
+    height: 100px;
+    padding: 12px 20px;
+
+    background: rgb(184 184 184 / 40%);
+    backdrop-filter: blur(6px);
+
+    color: black;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    z-index: 2;
+}
+
+.menu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#menuClose {
+    border: none;
+    background: #000;
+    font-weight: 900;
+    color: white;
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    position: absolute;
+    right: 30px;
+    top: 30px;
+    font-size: 20px;
+    padding: 10px 20px 10px 20px;
+}
+
+.menu-identity h2 {
+    margin: 0;
+    font-size: 18px;
+    text-align: center;
+}
+
+.menu-identity p {
+    margin: 3px 0 0;
+    color: #383838;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Плавный переход blur в серый */
+.menu-blur {
+    position: relative;
+    z-index: 1;
+
+    height: 0px;
+    flex-shrink: 0;
+
+    margin-top: -1px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(35, 35, 35, 0.75),
+        rgba(65, 65, 65, 0.85),
+        #414141
+    );
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+/* Серая область */
+.menu-content {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: #5d5d5d;
+    color: white;
+
+    padding: 10px 18px 30px;
+}
+
+.menu-content small {
+    text-transform: uppercase;
+}
+
+.menu-top span {
+    margin: 20px;
+}
+
+.user-status {
+    text-transform: uppercase;
+}
+
+.menu-content h3 {
+    font-size: 12px;
+    color: #bbb;
+    letter-spacing: 1.5px;
+    margin: 12px 0;
+}
+
+/* Кнопки */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.menu-grid button {
+    min-height: 75px;
+
+    border-radius: 30px;
+
+    background: #000;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.menu-grid button span {
+    font-size: 22px;
+}
+
+#admin-panel [hidden] {
+    display: none !important;
+}
+
+/* Карточки пользователей */
+
+.admin-user-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: #505050;
+
+    border-radius: 12px;
+    color: white;
+}
+
+.admin-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.admin-user-info p {
+    margin: 0;
+    color: #ccc;
+    overflow-wrap: anywhere;
+}
+
+.admin-user-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-user-actions button {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.delete-user-button {
+    background: #a83232;
+    color: white;
+}
+
+/* Online / Offline */
+
+.user-status {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.user-status.online {
+    color: #4ade80;
+}
+
+.user-status.offline {
+    color: #aaa;
+}
+
+/* Маркер пользователя на карте */
+
+.comap-user-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.comap-user-marker-icon {
+    width: 17px;
+    height: 17px;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 10px #0008;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: white;
+}
+
+.comap-user-marker-icon.online {
+    background: #22c55e;
+}
+
+.comap-user-marker-icon.offline {
+    background: #888;
+}
+
+.comap-user-marker-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-bottom: 5px;
+    padding: 7px 11px;
+    min-width: 110px;
+    max-width: 220px;
+    border: 1px solid #ffffff35;
+    border-radius: 9px;
+    background: rgba(30, 30, 30, 0.88);
+    color: white;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 3px 12px #0005;
+}
+
+.comap-user-marker-label strong {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.comap-user-marker-label span {
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10px;
+    color: #ddd;
+}
+
+.comap-user-marker-label small {
+    font-size: 10px;
+    color: #4ade80;
+}
+
+.comap-user-marker:has(.comap-user-marker-icon.offline)
+    .comap-user-marker-label
+    small {
+    color: #aaa;
+}
+
+.user-last-seen {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+    font-variant-numeric: tabular-nums;
+}
+
+.user-status.online {
+    color: #35d48a;
+}
+
+.user-status.offline {
+    color: #ff6464;
+}
+
+#blocked-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    background: #000;
+
+    text-align: center;
+    box-sizing: border-box;
+    padding: 25px;
+}
+
+#blocked-screen.active {
+    display: flex;
+}
+
+.blocked-content {
+    max-width: 500px;
+    animation: blockedAppear 0.5s ease;
+}
+
+.blocked-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #ff2020;
+    border-radius: 50%;
+
+    color: #ff2020;
+    font-size: 40px;
+    font-weight: 800;
+}
+
+.blocked-content h1 {
+    color: #ff2020;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.blocked-content p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@keyframes blockedAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

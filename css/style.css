@@ -47,20 +47,22 @@ body {
 
     font-size: 16px;
     line-height: 1.5;
-    color: #000;
+
 
     position: relative;
-    background: transparent;
-    touch-action: pan-x pan-y;
-    overscroll-behavior: none;
+    background: transparent important;
+   /*background: rgba(9, 100, 100, 1) !important;*/
+ /*   touch-action: pan-x pan-y;
+    overscroll-behavior: none;*/
+    
+      
 }
 
 body {
     position: relative;
-    margin: 0;
 
-    -webkit-user-select: none;
-    user-select: none;
+  /*  -webkit-user-select: none;
+    user-select: none;*/
 }
 
 #blurfon {
@@ -68,17 +70,12 @@ body {
     inset: 0;
     pointer-events: none;
     z-index: 1;
-
+background: #ffffff1f;
     backdrop-filter: blur(2.5px);
-    -webkit-backdrop-filter: blur(2.5px);
+
 
     mask-image: radial-gradient(circle at center, transparent 50%, black 75%);
 
-    -webkit-mask-image: radial-gradient(
-        circle at center,
-        transparent 50%,
-        black 75%
-    );
 }
 /* Контролы MapLibre поверх размытия */
 .maplibregl-ctrl-top-left,
