@@ -197,7 +197,7 @@ async function checkAuth() {
         }
 
         // 4. Проверяем блокировку
-        if (profile.is_blocked === true) {
+       /* if (profile.is_blocked === true) {
             console.warn("Пользователь заблокирован");
 
             await supabaseClient.auth.signOut({
@@ -206,7 +206,12 @@ async function checkAuth() {
 
             showLoginPage();
             return;
-        }
+        }*/
+
+if (profile.is_blocked === true) {
+    showBlockedScreen();
+    return;
+}
 
         // 5. Пользователь разрешён
         console.log("Авторизация подтверждена:", userData.user.email);
@@ -214,7 +219,8 @@ async function checkAuth() {
         animateLoginSuccess();
 
     } catch (error) {
-        console.error("AUTH CHECK ERROR:", error);
+         console.error("AUTH CHECK ERROR:", error);
+    showLoginPage();
 
         // Закрываем локальную сессию
         try {

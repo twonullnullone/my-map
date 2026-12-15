@@ -2,6 +2,7 @@
 <html lang="ru">
     <head>
         <meta charset="utf-8" />
+                <meta name="theme-color" content="#ffbfec00"/>
         <meta
             name="viewport"
             content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
@@ -16,18 +17,26 @@
             content="black-translucent"
         />
 
-        <!-- Иконка для iPhone -->
+
+  
         <link rel="apple-touch-icon" href="src/loc.png" />
 
-        <!-- Название приложения -->
+
         <meta name="apple-mobile-web-app-title" content="CoMap" />
 
-        <!-- Режим Web App -->
+    
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta
             name="apple-mobile-web-app-status-bar-style"
             content="black-translucent"
         />
+
+
+
+
+
+
+
         <link rel="stylesheet" type="text/css" href="css/auth.css" />
         <link rel="stylesheet" type="text/css" href="css/style.css" />
         <link rel="stylesheet" type="text/css" href="css/footerSearch.css" />
@@ -49,10 +58,11 @@
         <link rel="stylesheet" type="text/css" href="css/geoSearchPanel.css" />
         <link rel="stylesheet" type="text/css" href="css/windowsCommon.css" />
         <link rel="stylesheet" type="text/css" href="css/customAlert.css" />
-         <link rel="stylesheet" type="text/css" href="css/jsonbase.css" />
-      
+        <link rel="stylesheet" type="text/css" href="css/jsonbase.css" />
+
         <link rel="stylesheet" type="text/css" href="css/speed.css" />
- <link rel="stylesheet" type="text/css" href="css/userm.css" />
+        <link rel="stylesheet" type="text/css" href="css/userm.css" />
+        <link rel="stylesheet" type="text/css" href="css/admin.css" />
         <link rel="stylesheet" href="mapstyle/maplibre-gl.css" />
         <link rel="stylesheet" href="css/popup.css" />
 
@@ -584,48 +594,133 @@
                 </div>
             </div>
         </div>
-          <!-- Json editor -->
-<div id="json-editor-overlay">
-    <div id="json-editor-window">
+        <!-- Json editor -->
+        <div id="json-editor-overlay">
+            <div id="json-editor-window">
+                <header class="json-editor-header">
+                    <div>
+                        <h2>COORDS EDITOR</h2>
+                        <p>Supabase Storage / coords.json</p>
+                    </div>
 
-        <header class="json-editor-header">
-            <div>
-                <h2>COORDS EDITOR</h2>
-                <p>Supabase Storage / coords.json</p>
+                    <button id="json-editor-close" type="button">✕</button>
+                </header>
+
+                <div class="json-editor-content">
+                    <div class="json-editor-status" id="json-editor-status">
+                        Ожидание загрузки...
+                    </div>
+
+                    <textarea
+                        id="json-editor-input"
+                        spellcheck="false"
+                        placeholder="Загрузка JSON..."
+                    ></textarea>
+                </div>
+
+                <footer class="json-editor-footer">
+                    <button id="json-editor-reload" type="button">
+                        Обновить
+                    </button>
+
+                    <button id="json-editor-save" type="button">
+                        Сохранить JSON
+                    </button>
+                </footer>
             </div>
+        </div>
+        <!-- Json editor-->
 
-            <button id="json-editor-close" type="button">
-                ✕
-            </button>
-        </header>
+        <!-- Admin panel -->
 
-        <div class="json-editor-content">
+        <div id="admin-panel">
+            <!-- Верхняя информация -->
+            <header class="menu-profile">
+                <div class="menu-top">
+                    <span>COMAP</span>
+                    <button id="menuClose">✕</button>
+                </div>
 
-            <div class="json-editor-status" id="json-editor-status">
-                Ожидание загрузки...
-            </div>
+                <div class="menu-identity">
+                    <h2 id="menuName">Имя</h2>
+                    <p id="menuRoleEmail">USER: email</p>
+                </div>
+            </header>
 
-            <textarea
-                id="json-editor-input"
-                spellcheck="false"
-                placeholder="Загрузка JSON..."
-            ></textarea>
+            <!-- Переход blur -->
+            <div class="menu-blur"></div>
 
+            <!-- Серая область -->
+            <main class="menu-content">
+                <!-- Кнопки администратора -->
+                <section id="adminButtons" hidden>
+                    <h3>ADMIN SETTINGS</h3>
+
+                    <div class="menu-grid">
+                        <button id="adminShowUsersMap">
+                            USER MAP
+                        </button>
+
+                        <button id="adminUsers">
+                            <span>♦</span>
+                            USER
+                        </button>
+
+                        <button id="adminGps">
+                            <span>➤</span>
+                            GPS
+                        </button>
+
+                        <button id="adminJson">
+                            <span>⌗</span>
+                            JSON Editor
+                        </button>
+
+                        <button id="adminSystem">
+                            <span>➥</span>
+                            SYSTEM
+                        </button>
+                    </div>
+
+                    <h3>USERS</h3>
+
+                    <div id="admin-users"></div>
+                </section>
+
+                <!-- Обычные кнопки пользователя -->
+                <section id="userButtons" hidden>
+                    <h3>SETTINGS</h3>
+
+                    <div class="menu-grid">
+                        <button id="userLocation">
+                            <span>➤</span>
+                            Моё местоположение
+                        </button>
+
+                        <button id="userMessages">
+                            <span>◎</span>
+                            Сообщения
+                        </button>
+
+                        <button id="userSettings">
+                            <span>◉</span>
+                            Настройки
+                        </button>
+                    </div>
+                </section>
+            </main>
         </div>
 
-        <footer class="json-editor-footer">
-            <button id="json-editor-reload" type="button">
-                Обновить
-            </button>
+        <!-- Admin panel-->
 
-            <button id="json-editor-save" type="button">
-                Сохранить JSON
-            </button>
-        </footer>
 
+        <div id="blocked-screen">
+    <div class="blocked-content">
+        <div class="blocked-icon">!</div>
+        <h1>СЕССИЯ ЗАБЛОКИРОВАНА</h1>
+        <p>Ваш доступ временно ограничен администратором.</p>
     </div>
 </div>
-        <!-- Json editor-->
 
         <script>
             function openModal(id) {
@@ -677,7 +772,8 @@
         <script src="bridge.js"></script>
 
         <script src="auth.js"></script>
-<script src="json-editor.js" defer></script>
+        <script src="json-editor.js" defer></script>
+        <script src="admin.js"></script>
         <script src="script.js"></script>
         <!--<script src="verify.js" defer></script>-->
         <script src="geolocation.js"></script>
