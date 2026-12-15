@@ -53,23 +53,42 @@ async function loadPointsAsync() {
     }
 }
 */
+
 const supabaseq = window.supabaseq;
 let COORDS_URLq = window.COORDS_URL;
 
 async function loadPointsAsync() {
     try {
-        const response = await fetch(COORDS_URLq);
+        const url = new URL(COORDS_URLq);
+
+        // Запрещаем использование старого URL из кэша
+        url.searchParams.set("_nocache", Date.now().toString());
+
+        const response = await fetch(url.toString(), {
+            method: "GET",
+            cache: "no-store",
+            headers: {
+                "Cache-Control": "no-cache",
+                "Pragma": "no-cache"
+            }
+        });
 
         if (!response.ok) {
             throw new Error(`HTTP Error: ${response.status}`);
         }
 
-        return await response.json();
+        const points = await response.json();
+
+        console.log("Координаты загружены:", points.length);
+
+        return points;
+
     } catch (error) {
         console.error("Ошибка загрузки координат:", error);
         return [];
     }
 }
+
 /* Loading points*/
 
 /* Инициализация MapLibre */
