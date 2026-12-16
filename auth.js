@@ -18,6 +18,20 @@ function animateLoginSuccess() {
 
 
 
+function hideSessionCheck() {
+    const overlay = document.getElementById("session-check-overlay");
+
+    if (!overlay) return;
+
+    overlay.classList.add("hidden");
+
+    setTimeout(() => {
+        overlay.style.display = "none";
+    }, 350);
+}
+
+
+
 
 
 
@@ -152,7 +166,7 @@ async function checkAuth() {
         document.body.classList.remove("authenticated");
     }
 }*/
-
+/*
 
 async function checkAuth() {
     const authPage = document.querySelector(".auth-page");
@@ -194,7 +208,7 @@ async function checkAuth() {
 
         if (!profile) {
             throw new Error("PROFILE_NOT_FOUND");
-        }
+        }*/
 
         // 4. Проверяем блокировку
        /* if (profile.is_blocked === true) {
@@ -206,7 +220,7 @@ async function checkAuth() {
 
             showLoginPage();
             return;
-        }*/
+        }*//*
 
 if (profile.is_blocked === true) {
     showBlockedScreen();
@@ -235,7 +249,81 @@ if (profile.is_blocked === true) {
         // не показываем карту
         showLoginPage();
     }
+}*/
+
+
+async function checkAuth() {
+    const authPage = document.querySelector(".auth-page");
+    const mapContainer = document.getElementById("map");
+
+    showLoginPage();
+
+    try {
+        // 1. Проверяем сохранённую сессию
+        const { data, error } =
+            await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        if (!data.session) {
+            console.log("Активная сессия не найдена");
+            return;
+        }
+
+        // 2. Проверяем пользователя на сервере
+        const { data: userData, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+
+        if (!userData.user) {
+            throw new Error("INVALID_SESSION");
+        }
+
+        // 3. Проверяем профиль
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("id, is_blocked")
+                .eq("id", userData.user.id)
+                .maybeSingle();
+
+        if (profileError) throw profileError;
+
+        if (!profile) {
+            throw new Error("PROFILE_NOT_FOUND");
+        }
+
+        // 4. Проверяем блокировку
+        if (profile.is_blocked === true) {
+            showBlockedScreen();
+            return;
+        }
+
+        // 5. Активная сессия найдена
+        console.log("Активная сессия подтверждена");
+
+        animateLoginSuccess();
+
+    } catch (error) {
+        console.error("AUTH CHECK ERROR:", error);
+
+        try {
+            await supabaseClient.auth.signOut({
+                scope: "local"
+            });
+        } catch (signOutError) {
+            console.error("SIGN OUT ERROR:", signOutError);
+        }
+
+        showLoginPage();
+
+    } finally {
+        // Окно исчезает при любом результате
+        hideSessionCheck();
+    }
 }
+
 
 // Принудительно показываем страницу входа
 function showLoginPage() {
@@ -257,9 +345,32 @@ function showLoginPage() {
 
 
 // Проверяем авторизацию после загрузки страницы
-document.addEventListener("DOMContentLoaded", checkAuth);
+function initSessionCheck() {
+    const overlay = document.getElementById("session-check-overlay");
 
-document.addEventListener("DOMContentLoaded", () => {
+    if (!overlay) {
+        console.error("Окно session-check-overlay не найдено!");
+        checkAuth();
+        return;
+    }
+
+    // Показываем окно проверки
+    overlay.style.display = "flex";
+    overlay.classList.remove("hidden");
+
+    // Запускаем проверку
+    checkAuth();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSessionCheck, {
+        once: true
+    });
+} else {
+    initSessionCheck();
+}
+
+function initAuthForms() {
     if (!supabaseClient) {
         console.error("Supabase client не найден. Проверь bridge.js");
         return;
@@ -665,4 +776,12 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
-});
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAuthForms, {
+        once: true
+    });
+} else {
+    initAuthForms();
+}

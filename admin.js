@@ -12,11 +12,166 @@ const userButtons = document.getElementById("userButtons");
 
 let currentProfile = null;
 
+
+// ======================================
+// GPS: СОХРАНЕНИЕ КООРДИНАТ В SUPABASE
+// ======================================
+
+let gpsWatchId = null;
+let lastGpsSave = 0;
+
+async function saveMyGPS(latitude, longitude) {
+    if (!currentProfile?.id) {
+        console.warn("GPS: профиль ещё не загружен");
+        return;
+    }
+
+    try {
+        const { data, error } = await supabaseClien
+            .from("profiles")
+            .update({
+                gps_lat: latitude,
+                gps_lon: longitude,
+                last_seen_at: new Date().toISOString()
+            })
+            .eq("id", currentProfile.id)
+            .select("id, gps_lat, gps_lon");
+
+        if (error) throw error;
+
+        if (!data?.length) {
+            console.error("GPS: запись не обновлена. Проверь RLS.");
+            return;
+        }
+
+        console.log("GPS СОХРАНЁН:", data[0]);
+
+    } catch (error) {
+        console.error("GPS SAVE ERROR:", error);
+    }
+}
+
+// ======================================
+// GPS: ПОСТОЯННОЕ ОТСЛЕЖИВАНИЕ
+// ======================================
+
+function startUserGPS() {
+
+    if (!currentProfile?.id) {
+        console.warn("GPS: пользователь не авторизован");
+        return;
+    }
+
+    if (!navigator.geolocation) {
+        console.error("GPS не поддерживается устройством");
+        return;
+    }
+
+    if (gpsWatchId !== null) {
+        navigator.geolocation.clearWatch(gpsWatchId);
+    }
+
+    gpsWatchId = navigator.geolocation.watchPosition(
+        async (position) => {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            console.log("GPS ПОЛУЧЕН:", latitude, longitude);
+
+            const now = Date.now();
+
+            // Сохраняем координаты не чаще одного раза в 5 секунд
+            if (now - lastGpsSave < 5000) return;
+
+            lastGpsSave = now;
+
+            await saveMyGPS(latitude, longitude);
+        },
+
+        (error) => {
+             console.error("GPS ERROR:", {
+        code: error.code,
+        message: error.message,
+        PERMISSION_DENIED: error.PERMISSION_DENIED,
+        POSITION_UNAVAILABLE: error.POSITION_UNAVAILABLE,
+        TIMEOUT: error.TIMEOUT
+    });
+        },
+
+        {
+            enableHighAccuracy: true,
+            maximumAge: 0,
+            timeout: 20000
+        }
+    );
+}
+
+
 function showBlockedScreen() {
     document.getElementById("blocked-screen")?.classList.add("active");
 
     document.body.style.overflow = "hidden";
 }
+
+// ======================================
+// ОБНОВЛЕНИЕ GPS-КООРДИНАТ В SUPABASE
+// ======================================
+
+
+let gpsSaveInterval = null;
+let lastSavedGPS = null;
+
+async function updateMyGPS() {
+    if (!currentProfile?.id) return;
+
+    if (!navigator.geolocation) {
+        menuAlert("Геолокация не поддерживается.");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        async (position) => {
+
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            try {
+                const { error } = await supabaseClien
+                    .from("profiles")
+                    .update({
+                        gps_lat: lat,
+                        gps_lon: lon
+                    })
+                    .eq("id", currentProfile.id);
+
+                if (error) throw error;
+
+                lastSavedGPS = { lat, lon };
+
+                console.log("GPS SAVED:", lat, lon);
+
+            } catch (error) {
+                console.error("GPS DATABASE ERROR:", error);
+            }
+        },
+
+        (error) => {
+            console.warn(
+                "GPS ERROR:",
+                error.code,
+                error.message
+            );
+        },
+
+        {
+            enableHighAccuracy: false,
+            timeout: 60000,
+            maximumAge: 15000
+        }
+    );
+}
+
 
 // ==============================
 // ОТКРЫТИЕ МЕНЮ
@@ -98,12 +253,56 @@ async function openComapMenu() {
 // ЗАКРЫТИЕ МЕНЮ
 // ==============================
 
-function closeComapMenu() {
-    menuPanel.classList.remove("active");
+
+const menuCheckbox = menuToggle?.querySelector("input");
+
+let menuOpening = false;
+
+async function handleMenuToggle() {
+
+    if (menuOpening) return;
+
+    // Защита от повторных нажатий
+    menuOpening = true;
+    menuToggle.style.pointerEvents = "none";
+
+    try {
+
+        if (menuPanel.classList.contains("active")) {
+            closeComapMenu();
+            return;
+        }
+
+        await openComapMenu();
+
+    } finally {
+
+        menuOpening = false;
+        menuToggle.style.pointerEvents = "";
+
+        // Синхронизация анимации с панелью
+        menuCheckbox.checked =
+            menuPanel.classList.contains("active");
+    }
 }
 
-menuToggle?.addEventListener("click", openComapMenu);
+menuCheckbox?.addEventListener("change", handleMenuToggle);
+
+function closeComapMenu() {
+
+    menuPanel?.classList.remove("active");
+
+    if (menuCheckbox) {
+        menuCheckbox.checked = false;
+    }
+}
+
 menuClose?.addEventListener("click", closeComapMenu);
+
+
+// Кнопка закрытия
+menuClose?.addEventListener("click", closeComapMenu);
+
 
 // ==============================
 // ПРОВЕРКА АДМИНИСТРАТОРА
@@ -511,6 +710,10 @@ async function showAllUsersOnMap() {
         let foundCoordinates = 0;
 
         users.forEach((user) => {
+
+                // Не отображаем самого администратора
+    if (user.id === currentProfile.id) return;
+    
             const lat = Number(user.gps_lat);
             const lon = Number(user.gps_lon);
 
@@ -533,48 +736,69 @@ async function showAllUsersOnMap() {
 
             foundCoordinates++;
 
-            const status = getUserStatus(user.last_seen_at);
+   
+const status = getUserStatus(user.last_seen_at);
 
-            // Контейнер маркера
-            const markerElement = document.createElement("div");
-            markerElement.className = "comap-user-marker";
+// Контейнер маркера
+const markerElement = document.createElement("div");
+markerElement.className = "comap-user-marker";
 
-            const icon = document.createElement("div");
-            icon.className = `comap-user-marker-icon ${status}`;
-            icon.textContent = "●";
+// CSS-круг
+const circle = document.createElement("div");
+circle.className = `comap-user-marker-icon ${status}`;
 
-            const label = document.createElement("div");
-            label.className = "comap-user-marker-label";
+// Email под кругом
+const email = document.createElement("div");
+email.className = "comap-user-marker-email";
+email.textContent = user.email || "";
 
-            const name = document.createElement("strong");
-            name.textContent = user.username || "Пользователь";
+// Добавляем элементы
+markerElement.append(circle, email);
 
-            const email = document.createElement("span");
-            email.textContent = user.email || "";
+// Создаём Popup
+const popupContent = document.createElement("div");
+popupContent.className = "comap-user-popup-content";
 
-            const statusLabel = document.createElement("small");
-            statusLabel.textContent =
-                status === "online" ? "Online" : "Offline";
+const popupName = document.createElement("strong");
+popupName.textContent = user.username || "Пользователь";
 
-            label.append(name, email, statusLabel);
-            markerElement.append(icon, label);
+const popupEmail = document.createElement("div");
+popupEmail.textContent = user.email || "";
 
-            const marker = new maplibregl.Marker({
-                element: markerElement,
-                anchor: "bottom",
-            })
-                .setLngLat([lon, lat])
-                .addTo(window.map);
+const popupStatus = document.createElement("small");
+popupStatus.textContent =
+    status === "online" ? "Online" : "Offline";
 
-            userMapMarkers.push(marker);
+popupContent.append(popupName, popupEmail, popupStatus);
 
-            markerElement.addEventListener("click", () => {
-                window.map.flyTo({
-                    center: [lon, lat],
-                    zoom: 16,
-                    speed: 1.2,
-                });
-            });
+const popup = new maplibregl.Popup({
+    closeButton: false,
+    closeOnClick: true,
+    closeOnMove: false,
+     offset: [0, -45],
+    maxWidth: "260px"
+}).setDOMContent(popupContent);
+
+// Создаём маркер
+const marker = new maplibregl.Marker({
+    element: markerElement,
+    anchor: "bottom"
+})
+    .setLngLat([lon, lat])
+    .setPopup(popup)
+    .addTo(window.map);
+
+userMapMarkers.push(marker);
+
+// Нажатие на маркер
+markerElement.addEventListener("click", () => {
+    window.map.flyTo({
+        center: [lon, lat],
+        zoom: 16,
+        speed: 1.2
+    });
+});
+
         });
 
         const missingCoordinates = users.length - foundCoordinates;
@@ -927,8 +1151,10 @@ async function initializeUserSession() {
         startBlockedCheck();
 
         // Обновляем активность только незаблокированного пользователя
+/*
         if (!profile.is_blocked) {
             updateMyLastSeen();
+            updateMyGPS();
 
             if (!lastSeenInterval) {
                 lastSeenInterval = setInterval(() => {
@@ -937,10 +1163,36 @@ async function initializeUserSession() {
                         !currentProfile?.is_blocked
                     ) {
                         updateMyLastSeen();
+                        updateMyGPS();
                     }
                 }, 10000);
             }
-        }
+        }*/
+        // ======================================
+// GPS + ONLINE
+// ======================================
+
+if (!profile.is_blocked) {
+
+    // Запускаем GPS
+    startUserGPS();
+
+    // Обновляем активность
+    updateMyLastSeen();
+
+    if (!lastSeenInterval) {
+        lastSeenInterval = setInterval(() => {
+
+            if (
+                document.visibilityState === "visible" &&
+                !currentProfile?.is_blocked
+            ) {
+                updateMyLastSeen();
+            }
+
+        }, 10000);
+    }
+}
 
         console.log("SESSION RESTORED:", profile.username);
     } catch (error) {
