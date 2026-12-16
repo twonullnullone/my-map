@@ -238,7 +238,7 @@
 }
 
 /* Маркер пользователя на карте */
-
+/*
 .comap-user-marker {
     display: flex;
     flex-direction: column;
@@ -284,7 +284,93 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 3px 12px #0005;
+}*/
+/* Контейнер маркера */
+.comap-user-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
 }
+
+/* Круг */
+.comap-user-marker-icon {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #2196f3;
+    box-shadow: 0 0 0 2px #2196f3;
+    box-sizing: border-box;
+}
+
+/* Online */
+.comap-user-marker-icon.online {
+    background: #22c55e;
+    box-shadow: 0 0 0 2px #22c55e;
+}
+
+/* Offline */
+.comap-user-marker-icon.offline {
+    background: #888888;
+    box-shadow: 0 0 0 2px #888888;
+}
+
+/* Email под кругом */
+.comap-user-marker-email {
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #ffffff;
+    white-space: nowrap;
+    text-shadow: 0 1px 4px #000000;
+    pointer-events: none;
+}
+
+
+.comap-user-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.comap-user-marker-icon {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-sizing: border-box;
+    background: #888;
+}
+
+.comap-user-marker-icon.online {
+    background: #22c55e;
+    box-shadow: 0 0 0 2px #22c55e;
+}
+
+.comap-user-marker-icon.offline {
+    background: #888;
+    box-shadow: 0 0 0 2px #888;
+}
+
+.comap-user-marker-email {
+    margin-top: 5px;
+    color: white;
+    font-size: 11px;
+    white-space: nowrap;
+    text-shadow: 0 1px 4px #000;
+    pointer-events: none;
+}
+
+.comap-user-popup-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
 
 .comap-user-marker-label strong {
     font-size: 12px;

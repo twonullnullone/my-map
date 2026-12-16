@@ -496,6 +496,92 @@ body {
     }
 }
 
+
+.session-check-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.session-check-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.session-check-window {
+    width: calc(100% - 50px);
+    max-width: 310px;
+    box-sizing: border-box;
+
+    padding: 28px 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    background: #3e3e3e;
+
+
+    /*#191b1d; main color*/
+  
+    border-radius: 30px;
+
+    box-shadow: 0 15px 50px rgba(0,0,0,.4);
+
+    color: white;
+}
+
+.session-check-spinner {
+    width: 34px;
+    height: 34px;
+    box-sizing: border-box;
+
+    border: 3px solid rgba(255,255,255,.15);
+    border-top-color: white;
+    border-radius: 50%;
+
+    animation: sessionSpin .8s linear infinite;
+}
+
+.session-check-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.session-check-description {
+    font-size: 13px;
+    color: #a4a9af;
+    text-align: center;
+}
+
+@keyframes sessionSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+
 /* ========================================
    LANDSCAPE
 ======================================== */
