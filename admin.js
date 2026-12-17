@@ -1,6 +1,6 @@
 const supabaseClien = spb;
 
-const menuPanel = document.getElementById("admin-panel");
+const menuPanel = document.getElementById("admin-panel-background");
 const menuToggle = document.getElementById("menuToggle");
 const menuClose = document.getElementById("menuClose");
 
