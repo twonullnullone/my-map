@@ -1,3 +1,679 @@
+
+/* =========================================
+   COMAP — MINIMAL DARK PANEL
+========================================= */
+
+:root {
+  --panel-bg: #191b1d;
+--header-bg: #1e2123;
+--card-bg: #242729;
+--border-color: #34383b;
+--text-primary: #f1f1f1;
+--text-secondary: #a0a4a7;
+}
+
+/* =========================================
+   BACKGROUND — FULLSCREEN BLUR
+========================================= */
+
+#admin-panel-background {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: rgba(0, 0, 0, 0.48);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s;
+}
+
+/* Открытое состояние */
+
+#admin-panel-background.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================================
+   MAIN PANEL
+========================================= */
+
+#admin-panel {
+ position: absolute;
+    box-sizing: border-box;
+    width: 100%;
+    height: 84%;
+    /* height: 80dvh; */
+    display: flex;
+    flex-direction: column;
+    background: var(--panel-bg);
+    color: var(--text-primary);
+    border-bottom: none;
+    transform: translateY(100%);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    flex: 0 0 100%;
+    margin: 0;
+    padding: 0;
+}
+
+#admin-panel-background.active #admin-panel {
+    transform: translateY(0);
+}
+
+/* =========================================
+   IDENTITY — TOP CENTER
+========================================= */
+
+.menu-identity {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    width: 190px;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+    background: black;
+    border-radius: 0px 0px 40px 40px;
+}
+
+/* Circle icon */
+
+.users-icon {
+    display: none;
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    margin-bottom: 5px;
+
+    border-radius: 50%;
+
+    background: #303538;
+    border: 1px solid #414649;
+}
+
+/* Name */
+
+#menuName {
+    max-width: 150px;
+
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 15px;
+    font-weight: 650;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Role and email */
+
+#menuRoleEmail {
+    max-width: 150px;
+    margin: 1px 0 0;
+    color: var(--text-secondary);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.menu-profile {
+    position: relative;
+    z-index: 2;
+
+    flex-shrink: 0;
+
+    height: 85px;
+
+    display: flex;
+    align-items: flex-start;
+
+    padding: 0 20px;
+
+    background: var(--header-bg);
+}
+
+/* Header second layer */
+
+.menu-blur {
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    background: #222629;
+
+    border-bottom: 1px solid var(--border-color);
+
+    pointer-events: none;
+}
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+.menu-top {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 20px;
+}
+
+.menu-top span {
+    color: #d9dddf;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+/* Close */
+
+#menuClose {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #393e41;
+    border-radius: 50%;
+
+    background: #292d30;
+
+    color: #c7cbcd;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#menuClose:active {
+    background: #3b4144;
+    transform: scale(0.92);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.menu-content {
+    position: relative;
+    z-index: 1;
+
+    flex: 1;
+    min-height: 0;
+
+    padding: 22px 20px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #414649 transparent;
+}
+
+.menu-content::-webkit-scrollbar {
+    width: 3px;
+}
+
+.menu-content::-webkit-scrollbar-thumb {
+    background: #414649;
+    border-radius: 10px;
+}
+
+/* =========================================
+   SECTION TITLES
+========================================= */
+
+.menu-content h3 {
+    margin: 7px 0 16px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 750;
+
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   GRID CONTAINER
+========================================= */
+
+.menu-grid-container {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    margin-bottom: 28px;
+}
+
+.menu-grid,
+.menu-grid-1 {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 9px;
+}
+
+.menu-grid-1 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.menu-grid button,
+.menu-grid-1 button {
+    position: relative;
+
+    min-width: 0;
+    min-height: 85px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding: 13px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    background: var(--card-bg);
+
+    color: #e5e7e8;
+
+    font-size: 11px;
+    font-weight: 650;
+
+    letter-spacing: 0.5px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.15s;
+}
+
+.menu-grid button span,
+.menu-grid-1 button span {
+    color: var(--text-secondary);
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+}
+
+.menu-grid button:active,
+.menu-grid-1 button:active {
+    background: #303639;
+    border-color: #51595d;
+
+    transform: scale(0.97);
+}
+
+/* =========================================
+   USER SETTINGS
+========================================= */
+
+#userButtons .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#userButtons .menu-grid button {
+    min-height: 90px;
+}
+
+/* =========================================
+   ADMIN USERS
+========================================= */
+
+#admin-users {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+#admin-panel-background.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#admin-panel-background.active #admin-panel {
+    transform: translateY(0);
+}
+
+/* =========================================
+   HIDDEN SECTIONS
+========================================= */
+
+#adminButtons[hidden],
+#userButtons[hidden] {
+    display: none !important;
+}
+/*list*/
+
+
+/* =========================================
+   ADMIN USERS — MINIMAL DESIGN
+========================================= */
+
+#admin-users {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    box-sizing: border-box;
+}
+
+/* =========================================
+   USER CARD
+========================================= */
+
+.admin-user-card {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    box-sizing: border-box;
+
+    background: #222629;
+
+    border: 1px solid #303538;
+    border-radius: 13px;
+
+    transition:
+        background .2s,
+        border-color .2s;
+}
+
+/* =========================================
+   USER INFO
+========================================= */
+
+.admin-user-info {
+    min-width: 0;
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 5px;
+}
+
+/* Username */
+
+.admin-user-info strong {
+    max-width: 100%;
+
+    color: #f1f1f1;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+/* Role */
+
+.admin-user-info p {
+    margin: 0;
+
+    color: #858b8f;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Email / secondary info */
+
+.admin-user-info small {
+    max-width: 100%;
+
+    color: #777f83;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ONLINE / OFFLINE STATUS
+========================================= */
+
+.user-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: .7px;
+
+    text-transform: uppercase;
+}
+
+/* Status dot */
+
+.user-status::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+/* Online */
+
+.user-status.online {
+    color: #80c99a;
+}
+
+.user-status.online::before {
+    background: #65c989;
+
+    box-shadow: 0 0 7px rgba(101,201,137,.3);
+}
+
+/* Offline */
+
+.user-status.offline {
+    color: #858b8f;
+}
+
+.user-status.offline::before {
+    background: #777f83;
+}
+
+/* Last seen */
+
+.user-last-seen {
+    color: #777f83;
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   USER ACTIONS
+========================================= */
+
+.admin-user-actions {
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    width: 112px;
+}
+
+/* All action buttons */
+
+.admin-user-actions button {
+    width: 100%;
+    min-height: 34px;
+
+    padding: 7px 9px;
+
+    border: 1px solid #3a4144;
+    border-radius: 8px;
+
+    background: #2a3033;
+
+    color: #d9dddf;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background .2s,
+        border-color .2s,
+        transform .15s;
+}
+
+/* Block */
+
+.admin-user-actions button:first-child {
+    background: #303437;
+    color: #d9dddf;
+}
+
+/* Delete */
+
+.admin-user-actions .delete-user-button {
+    background: transparent;
+
+    border-color: #513438;
+
+    color: #d98787;
+}
+
+/* Hover */
+
+@media (hover: hover) {
+    .admin-user-actions button:hover {
+        background: #3a4144;
+        border-color: #596166;
+    }
+
+    .admin-user-actions .delete-user-button:hover {
+        background: rgba(180,65,65,.12);
+        border-color: #a34c4c;
+    }
+}
+
+/* Press */
+
+.admin-user-actions button:active {
+    transform: scale(.96);
+}
+
+/* =========================================
+   SMALL SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .admin-user-card {
+        gap: 8px;
+        padding: 11px;
+    }
+
+    .admin-user-actions {
+        width: 95px;
+    }
+
+    .admin-user-actions button {
+        font-size: 9px;
+        padding: 6px;
+    }
+
+    .admin-user-info strong {
+        font-size: 13px;
+    }
+}
+
+/*
+
 #admin-panel {
     position: fixed;
     z-index: 9999;
@@ -15,11 +691,11 @@
 
     transform: translateY(110%);
     visibility: hidden;
-    /*
+    
         background: #414141;
 
     border-radius: 50px 50px 0px 0px;
-*/
+
     transition:
         transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
         visibility 0.8s;
@@ -30,7 +706,7 @@
     visibility: visible;
 }
 
-/* Верхняя шапка */
+
 .menu-profile {
     position: relative;
     flex-shrink: 0;
@@ -89,7 +765,6 @@
     text-align: center;
 }
 
-/* Плавный переход blur в серый */
 .menu-blur {
     position: relative;
     z-index: 1;
@@ -110,7 +785,7 @@
     -webkit-backdrop-filter: blur(18px);
 }
 
-/* Серая область */
+
 .menu-content {
     flex: 1;
     min-height: 0;
@@ -143,7 +818,7 @@
     margin: 12px 0;
 }
 
-/* Кнопки */
+
 .menu-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -176,7 +851,6 @@
     display: none !important;
 }
 
-/* Карточки пользователей */
 
 .admin-user-card {
     display: flex;
@@ -221,6 +895,8 @@
     background: #a83232;
     color: white;
 }
+
+*/
 
 /* Online / Offline */
 
@@ -328,7 +1004,6 @@
     pointer-events: none;
 }
 
-
 .comap-user-marker {
     display: flex;
     flex-direction: column;
@@ -370,7 +1045,6 @@
     flex-direction: column;
     gap: 5px;
 }
-
 
 .comap-user-marker-label strong {
     font-size: 12px;
