@@ -2,7 +2,7 @@
 <html lang="ru">
     <head>
         <meta charset="utf-8" />
-                <meta name="theme-color" content="#ffbfec00"/>
+        <meta name="theme-color" content="#ffbfec00" />
         <meta
             name="viewport"
             content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
@@ -17,25 +17,15 @@
             content="black-translucent"
         />
 
-
-  
         <link rel="apple-touch-icon" href="src/loc.png" />
-
 
         <meta name="apple-mobile-web-app-title" content="CoMap" />
 
-    
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta
             name="apple-mobile-web-app-status-bar-style"
             content="black-translucent"
         />
-
-
-
-
-
-
 
         <link rel="stylesheet" type="text/css" href="css/auth.css" />
         <link rel="stylesheet" type="text/css" href="css/style.css" />
@@ -69,9 +59,6 @@
         <script src="mapstyle/maplibre-gl.js"></script>
     </head>
     <body>
-
-
-
         <!-- From Uiverse.io by alexruix -->
         <div class="containerLoader">
             <div class="loader"></div>
@@ -635,9 +622,9 @@
         <!-- Json editor-->
 
         <!-- Admin panel -->
-
+        <!--
         <div id="admin-panel">
-            <!-- Верхняя информация -->
+         
             <header class="menu-profile">
                 <div class="menu-top">
                     <span>COMAP</span>
@@ -650,12 +637,12 @@
                 </div>
             </header>
 
-            <!-- Переход blur -->
+     
             <div class="menu-blur"></div>
 
-            <!-- Серая область -->
+      
             <main class="menu-content">
-                <!-- Кнопки администратора -->
+         
                 <section id="adminButtons" hidden>
                     <h3>ADMIN SETTINGS</h3>
 
@@ -665,22 +652,22 @@
                         </button>
 
                         <button id="adminUsers">
-                            <span>♦</span>
+                            <span>INFO</span>
                             USER
                         </button>
 
                         <button id="adminGps">
-                            <span>➤</span>
+                            <span>USER</span>
                             GPS
                         </button>
 
                         <button id="adminJson">
-                            <span>⌗</span>
+                            <span>FILE</span>
                             JSON Editor
                         </button>
 
                         <button id="adminSystem">
-                            <span>➥</span>
+                            <span>OPEN</span>
                             SYSTEM
                         </button>
                     </div>
@@ -690,55 +677,136 @@
                     <div id="admin-users"></div>
                 </section>
 
-                <!-- Обычные кнопки пользователя -->
+      
                 <section id="userButtons" hidden>
                     <h3>SETTINGS</h3>
 
                     <div class="menu-grid">
                         <button id="userLocation">
-                            <span>➤</span>
-                            Моё местоположение
+                            <span>MY</span>
+                            GPS
                         </button>
 
                         <button id="userMessages">
-                            <span>◎</span>
-                            Сообщения
+                            <span>OPEN</span>
+                            MESSAGES
                         </button>
 
                         <button id="userSettings">
-                            <span>◉</span>
-                            Настройки
+                            <span>OPEN</span>
+                            SETTINGS
                         </button>
+
+                       
                     </div>
                 </section>
             </main>
+        </div>-->
+
+        <div id="admin-panel-background">
+            <!-- темный фон 100% высота и ширина new-->
+
+            <div id="admin-panel">
+                <div class="menu-identity">
+                    <!-- width 150px height 70px center-->
+
+                    <div class="users-icon"></div>
+                    <!-- икнока круг new-->
+                    <h2 id="menuName">Имя</h2>
+                    <p id="menuRoleEmail">USER: email</p>
+                </div>
+
+                <header class="menu-profile">
+                    <div class="menu-blur"></div>
+                    <!-- второи слои для menu-profile new-->
+                    <div class="menu-top">
+                        <span>COMAP</span>
+                        <button id="menuClose">✕</button>
+                    </div>
+                </header>
+
+                <main class="menu-content">
+                    <section id="adminButtons" hidden>
+                        <h3>ADMIN SETTINGS</h3>
+
+                        <div class="menu-grid-container">
+                            <div class="menu-grid">
+                                <button id="adminShowUsersMap">USER MAP</button>
+
+                                <button id="adminUsers">
+                                    <span>INFO</span>
+                                    USER
+                                </button>
+
+                                <button id="adminGps">
+                                    <span>USER</span>
+                                    GPS
+                                </button>
+                            </div>
+                            <div class="menu-grid-1">
+                                <button id="adminJson">
+                                    <span>FILE</span>
+                                    JSON Editor
+                                </button>
+
+                                <button id="adminSystem">
+                                    <span>USER</span>
+                                    EXIT
+                                </button>
+                            </div>
+                        </div>
+
+                        <h3>USERS</h3>
+
+                        <div id="admin-users"></div>
+                    </section>
+
+                    <section id="userButtons" hidden>
+                        <h3>SETTINGS</h3>
+
+                        <div class="menu-grid">
+                            <button id="userLocation">
+                                <span>MY</span>
+                                GPS
+                            </button>
+
+                            <button id="userMessages">
+                                <span>OPEN</span>
+                                MESSAGES
+                            </button>
+
+                            <button id="userSettings">
+                                <span>OPEN</span>
+                                SETTINGS
+                            </button>
+                        </div>
+                    </section>
+                </main>
+            </div>
+            -->
         </div>
 
         <!-- Admin panel-->
 
-
         <div id="session-check-overlay" class="session-check-overlay">
-    <div class="session-check-window">
-        <div class="session-check-spinner"></div>
+            <div class="session-check-window">
+                <div class="session-check-spinner"></div>
 
-        <div class="session-check-title">
-            Проверка авторизации
+                <div class="session-check-title">Проверка авторизации</div>
+
+                <div class="session-check-description">
+                    Поиск активной сессии...
+                </div>
+            </div>
         </div>
-
-        <div class="session-check-description">
-            Поиск активной сессии...
-        </div>
-    </div>
-</div>
-
 
         <div id="blocked-screen">
-    <div class="blocked-content">
-        <div class="blocked-icon">!</div>
-        <h1>СЕССИЯ ЗАБЛОКИРОВАНА</h1>
-        <p>Ваш доступ временно ограничен администратором.</p>
-    </div>
-</div>
+            <div class="blocked-content">
+                <div class="blocked-icon">!</div>
+                <h1>СЕССИЯ ЗАБЛОКИРОВАНА</h1>
+                <p>Ваш доступ временно ограничен администратором.</p>
+            </div>
+        </div>
 
         <script>
             function openModal(id) {
