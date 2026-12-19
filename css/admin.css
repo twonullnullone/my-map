@@ -32,7 +32,7 @@
 
     overflow: hidden;
 
-    background: rgba(0, 0, 0, 0.48);
+    background: #28282894;
 
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -64,7 +64,7 @@
     /* height: 80dvh; */
     display: flex;
     flex-direction: column;
-    background: var(--panel-bg);
+    background: #2b2b2b99;
     color: var(--text-primary);
     border-bottom: none;
     transform: translateY(100%);
@@ -89,8 +89,8 @@
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
-    width: 190px;
-    height: 60px;
+    width: 250px;
+   /* height: 60px;*/
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -139,7 +139,7 @@
 
 #menuRoleEmail {
     max-width: 150px;
-    margin: 1px 0 0;
+    margin: 1px;
     color: var(--text-secondary);
     font-size: 9px;
     font-weight: 500;
@@ -177,9 +177,9 @@
 
     z-index: 0;
 
-    background: #222629;
+    background: #515151;
 
-    border-bottom: 1px solid var(--border-color);
+
 
     pointer-events: none;
 }
@@ -213,25 +213,26 @@
 /* Close */
 
 #menuClose {
-    width: 34px;
-    height: 34px;
+    width: 50px;
+    height: 50px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border: 1px solid #393e41;
-    border-radius: 50%;
+ 
+    border-radius: 20px;
 
-    background: #292d30;
+    background: #232323;
 
-    color: #c7cbcd;
+    color: #fff;
 
-    font-size: 15px;
+    font-size: 20px;
 
     cursor: pointer;
 
     transition: 0.2s;
+    font-weight: 900;
 }
 
 #menuClose:active {
@@ -289,11 +290,17 @@
 
 .menu-grid-container {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
 
     gap: 9px;
 
     margin-bottom: 28px;
+
+
+        flex-wrap: nowrap;
+    align-content: stretch;
+    justify-content: center;
+    align-items: stretch;
 }
 
 .menu-grid,
@@ -308,6 +315,7 @@
 .menu-grid-1 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+
 
 /* =========================================
    BUTTONS
@@ -328,12 +336,12 @@
 
     padding: 13px;
 
-    border: 1px solid var(--border-color);
+ 
     border-radius: 12px;
 
-    background: var(--card-bg);
+    background: #000;
 
-    color: #e5e7e8;
+    color: #353535;
 
     font-size: 11px;
     font-weight: 650;
@@ -371,14 +379,14 @@
 /* =========================================
    USER SETTINGS
 ========================================= */
-
+/*
 #userButtons .menu-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 #userButtons .menu-grid button {
     min-height: 90px;
-}
+}*/
 
 /* =========================================
    ADMIN USERS
@@ -444,10 +452,10 @@
 
     box-sizing: border-box;
 
-    background: #222629;
+    background: #000;
 
-    border: 1px solid #303538;
-    border-radius: 13px;
+ 
+    border-radius: 20px;
 
     transition:
         background .2s,
@@ -579,7 +587,7 @@
     display: flex;
     flex-direction: column;
 
-    gap: 7px;
+    gap: 0px;
 
     width: 112px;
 }
@@ -592,8 +600,7 @@
 
     padding: 7px 9px;
 
-    border: 1px solid #3a4144;
-    border-radius: 8px;
+
 
     background: #2a3033;
 
@@ -615,16 +622,17 @@
 .admin-user-actions button:first-child {
     background: #303437;
     color: #d9dddf;
+        height: 55px;
+    border-radius: 20px 20px 0px 0px;
 }
 
 /* Delete */
 
 .admin-user-actions .delete-user-button {
-    background: transparent;
-
+   background: #ff4e4e;
     border-color: #513438;
-
-    color: #d98787;
+    color: #000000;
+    border-radius: 0px 0px 20px 20px;
 }
 
 /* Hover */
