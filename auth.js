@@ -251,7 +251,7 @@ if (profile.is_blocked === true) {
     }
 }*/
 
-
+/*
 async function checkAuth() {
     const authPage = document.querySelector(".auth-page");
     const mapContainer = document.getElementById("map");
@@ -320,6 +320,102 @@ async function checkAuth() {
 
     } finally {
         // Окно исчезает при любом результате
+        hideSessionCheck();
+    }
+}
+*/
+
+
+async function checkAuth() {
+    const authPage = document.querySelector(".auth-page");
+    const mapContainer = document.getElementById("map");
+
+    showLoginPage();
+
+    try {
+        // 1. Получаем локально сохранённую сессию
+        const { data, error } =
+            await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        if (!data.session) {
+            console.log("Активная сессия не найдена");
+            return;
+        }
+
+        // 2. Проверяем интернет
+        if (!navigator.onLine) {
+            console.log("Нет интернета. Сохраняем сессию.");
+            return;
+        }
+
+        // 3. Проверяем пользователя на сервере
+        const { data: userData, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) {
+            throw userError;
+        }
+
+        if (!userData.user) {
+            throw new Error("INVALID_SESSION");
+        }
+
+        // 4. Проверяем профиль
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("id, is_blocked")
+                .eq("id", userData.user.id)
+                .maybeSingle();
+
+        if (profileError) throw profileError;
+
+        if (!profile) {
+            throw new Error("PROFILE_NOT_FOUND");
+        }
+
+        // 5. Проверяем блокировку
+        if (profile.is_blocked === true) {
+            showBlockedScreen();
+            return;
+        }
+
+        // 6. Авторизация успешна
+        console.log("Сессия подтверждена");
+
+        animateLoginSuccess();
+
+    } catch (error) {
+        console.error("AUTH CHECK ERROR:", error);
+
+        // При сетевой ошибке НЕ удаляем сессию
+        const networkError =
+            !navigator.onLine ||
+            error.name === "TypeError" ||
+            error.message?.includes("fetch") ||
+            error.message?.includes("Network");
+
+        if (networkError) {
+            console.warn("Сетевая ошибка. Сессия сохранена.");
+            return;
+        }
+
+        // Удаляем сессию только при подтверждённой
+        // недействительности авторизации
+        if (
+            error.message === "INVALID_SESSION" ||
+            error.message === "PROFILE_NOT_FOUND"
+        ) {
+            await supabaseClient.auth.signOut({
+                scope: "local"
+            });
+        }
+
+        showLoginPage();
+
+    } finally {
         hideSessionCheck();
     }
 }
